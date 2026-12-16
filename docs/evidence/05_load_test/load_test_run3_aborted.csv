@@ -1,0 +1,2 @@
+run,tag,rate_asked,rate_achieved,events,files_written,files_loaded,latency_median_s,latency_p95_s,latency_max_s,backlog_clear_s,batches,max_rows_per_batch,spark_cpu,spark_mem,verdict
+2026-12-16 07:20 UTC,r3,400.0,400.0,0,590,0,,,,,0,0,0.00%,1.809MiB,BROKEN

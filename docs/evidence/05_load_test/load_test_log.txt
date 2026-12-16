@@ -1,0 +1,509 @@
+16:04:28 load test started 2026-12-15 16:04 UTC: rates [26, 50, 80, 160, 400, 1000, 2000, 4000, 8000], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
+16:04:28 --- step 26 events/s for 2 min (cohort cohort_1_load_26)
+cohort   : cohort_1_load_26
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~26 events/s
+Ctrl-C to stop.
+
+
+achieved 26 events/s against a target of 26, over 120.8s. Well short of the target means the generator itself is the bottleneck.
+
+37 file(s), 3141 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+16:06:36     rate_asked=26, rate_achieved=26.0, events=3141, files_written=37, files_loaded=37, latency_median_s=5.2, latency_p95_s=15.8, latency_max_s=17.2, backlog_clear_s=2.4, batches=23, max_rows_per_batch=424, spark_cpu=1.98%, spark_mem=1.19GiB, verdict=fresh
+16:06:51 --- step 50 events/s for 2 min (cohort cohort_1_load_50)
+cohort   : cohort_1_load_50
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~50 events/s
+Ctrl-C to stop.
+
+  50 batches, 4203 rows, 50 events/s so far
+
+achieved 50 events/s against a target of 50, over 121.2s. Well short of the target means the generator itself is the bottleneck.
+
+72 file(s), 6061 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+16:09:00     rate_asked=50, rate_achieved=50.0, events=6061, files_written=72, files_loaded=72, latency_median_s=4.6, latency_p95_s=6.8, latency_max_s=7.4, backlog_clear_s=4.0, batches=25, max_rows_per_batch=309, spark_cpu=201.73%, spark_mem=1.237GiB, verdict=fresh
+16:09:15 --- step 80 events/s for 2 min (cohort cohort_1_load_80)
+cohort   : cohort_1_load_80
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~80 events/s
+Ctrl-C to stop.
+
+  50 batches, 3988 rows, 80 events/s so far
+  100 batches, 8063 rows, 80 events/s so far
+
+achieved 80 events/s against a target of 80, over 120.8s. Well short of the target means the generator itself is the bottleneck.
+
+122 file(s), 9667 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+16:11:32     rate_asked=80, rate_achieved=80.0, events=9667, files_written=122, files_loaded=122, latency_median_s=5.7, latency_p95_s=11.5, latency_max_s=14.1, backlog_clear_s=8.6, batches=24, max_rows_per_batch=757, spark_cpu=21.22%, spark_mem=1.25GiB, verdict=fresh
+16:11:47 --- step 160 events/s for 2 min (cohort cohort_1_load_160)
+cohort   : cohort_1_load_160
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~160 events/s
+Ctrl-C to stop.
+
+  50 batches, 4391 rows, 160 events/s so far
+  100 batches, 8397 rows, 160 events/s so far
+  150 batches, 12321 rows, 160 events/s so far
+  200 batches, 16470 rows, 160 events/s so far
+
+achieved 160 events/s against a target of 160, over 120.1s. Well short of the target means the generator itself is the bottleneck.
+
+231 file(s), 19211 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+16:14:01     rate_asked=160, rate_achieved=160.0, events=19211, files_written=231, files_loaded=231, latency_median_s=5.9, latency_p95_s=8.4, latency_max_s=9.3, backlog_clear_s=6.9, batches=25, max_rows_per_batch=882, spark_cpu=56.54%, spark_mem=1.264GiB, verdict=fresh
+16:14:16 --- step 400 events/s for 2 min (cohort cohort_1_load_400)
+cohort   : cohort_1_load_400
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~400 events/s
+Ctrl-C to stop.
+
+  50 batches, 3658 rows, 399 events/s so far
+  100 batches, 7845 rows, 400 events/s so far
+  150 batches, 11801 rows, 400 events/s so far
+  200 batches, 16051 rows, 400 events/s so far
+  250 batches, 20206 rows, 400 events/s so far
+  300 batches, 23980 rows, 400 events/s so far
+  350 batches, 28007 rows, 400 events/s so far
+  400 batches, 31917 rows, 400 events/s so far
+  450 batches, 36068 rows, 400 events/s so far
+  500 batches, 40042 rows, 400 events/s so far
+  550 batches, 44060 rows, 400 events/s so far
+  600 batches, 47982 rows, 400 events/s so far
+
+achieved 400 events/s against a target of 400, over 120.2s. Well short of the target means the generator itself is the bottleneck.
+
+601 file(s), 48081 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+16:16:45     rate_asked=400, rate_achieved=400.0, events=48081, files_written=601, files_loaded=601, latency_median_s=12.1, latency_p95_s=30.4, latency_max_s=34.3, backlog_clear_s=22.8, batches=17, max_rows_per_batch=6415, spark_cpu=8.70%, spark_mem=1.274GiB, verdict=BROKEN
+16:16:45 stopping: BROKEN at 400 events/s
+16:16:45 load test finished: docs\evidence\load_test_results.csv
+16:25:47 load test started 2026-12-15 16:25 UTC: rates [250.0, 320.0, 400.0], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
+16:25:47 --- step 250 events/s for 2 min (cohort cohort_1_load_250)
+cohort   : cohort_1_load_250
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~250 events/s
+Ctrl-C to stop.
+
+  50 batches, 4128 rows, 250 events/s so far
+  100 batches, 8174 rows, 250 events/s so far
+  150 batches, 12326 rows, 250 events/s so far
+  200 batches, 16672 rows, 250 events/s so far
+  250 batches, 20721 rows, 250 events/s so far
+  300 batches, 24679 rows, 250 events/s so far
+  350 batches, 28594 rows, 250 events/s so far
+
+achieved 250 events/s against a target of 250, over 120.1s. Well short of the target means the generator itself is the bottleneck.
+
+367 file(s), 30035 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+16:28:02     rate_asked=250.0, rate_achieved=250.0, events=30035, files_written=367, files_loaded=367, latency_median_s=13.4, latency_p95_s=19.2, latency_max_s=21.5, backlog_clear_s=10.5, batches=14, max_rows_per_batch=2855, spark_cpu=128.83%, spark_mem=1.274GiB, verdict=fresh
+16:28:17 --- step 320 events/s for 2 min (cohort cohort_1_load_320)
+cohort   : cohort_1_load_320
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~320 events/s
+Ctrl-C to stop.
+
+  50 batches, 3615 rows, 320 events/s so far
+  100 batches, 7460 rows, 320 events/s so far
+  150 batches, 11491 rows, 319 events/s so far
+  200 batches, 15333 rows, 320 events/s so far
+  250 batches, 19513 rows, 320 events/s so far
+  300 batches, 23785 rows, 320 events/s so far
+  350 batches, 27874 rows, 320 events/s so far
+  400 batches, 31936 rows, 320 events/s so far
+  450 batches, 35787 rows, 320 events/s so far
+
+achieved 320 events/s against a target of 320, over 120.1s. Well short of the target means the generator itself is the bottleneck.
+
+484 file(s), 38421 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+16:30:38     rate_asked=320.0, rate_achieved=320.0, events=38421, files_written=484, files_loaded=484, latency_median_s=18.2, latency_p95_s=25.5, latency_max_s=29.6, backlog_clear_s=15.1, batches=11, max_rows_per_batch=5302, spark_cpu=65.34%, spark_mem=1.325GiB, verdict=fresh
+16:30:53 --- step 400 events/s for 2 min (cohort cohort_1_load_400)
+cohort   : cohort_1_load_400
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~400 events/s
+Ctrl-C to stop.
+
+  50 batches, 3658 rows, 400 events/s so far
+  100 batches, 7845 rows, 400 events/s so far
+  150 batches, 11801 rows, 400 events/s so far
+  200 batches, 16051 rows, 400 events/s so far
+  250 batches, 20206 rows, 400 events/s so far
+  300 batches, 23980 rows, 400 events/s so far
+  350 batches, 28007 rows, 400 events/s so far
+  400 batches, 31917 rows, 400 events/s so far
+  450 batches, 36068 rows, 400 events/s so far
+  500 batches, 40042 rows, 400 events/s so far
+  550 batches, 44060 rows, 400 events/s so far
+  600 batches, 47982 rows, 400 events/s so far
+
+achieved 400 events/s against a target of 400, over 120.2s. Well short of the target means the generator itself is the bottleneck.
+
+601 file(s), 48081 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+16:33:15     rate_asked=400.0, rate_achieved=400.0, events=48081, files_written=601, files_loaded=601, latency_median_s=19.0, latency_p95_s=27.0, latency_max_s=30.8, backlog_clear_s=17.2, batches=11, max_rows_per_batch=5814, spark_cpu=121.70%, spark_mem=1.332GiB, verdict=fresh
+16:33:30 load test finished: docs\evidence\load_test_results.csv
+07:20:33 load test started 2026-12-16 07:20 UTC: rates [400.0, 500.0], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
+07:20:33 --- step 400 events/s for 2 min (cohort cohort_1_load_400_r3)
+cohort   : cohort_1_load_400_r3
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~400 events/s
+Ctrl-C to stop.
+
+  50 batches, 4197 rows, 400 events/s so far
+  100 batches, 8177 rows, 400 events/s so far
+  150 batches, 12182 rows, 400 events/s so far
+  200 batches, 16427 rows, 400 events/s so far
+  250 batches, 20484 rows, 400 events/s so far
+  300 batches, 24498 rows, 400 events/s so far
+  350 batches, 28416 rows, 400 events/s so far
+  400 batches, 32610 rows, 400 events/s so far
+  450 batches, 36728 rows, 400 events/s so far
+  500 batches, 40882 rows, 400 events/s so far
+  550 batches, 44746 rows, 400 events/s so far
+
+achieved 400 events/s against a target of 400, over 120.0s. Well short of the target means the generator itself is the bottleneck.
+
+590 file(s), 48007 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+07:32:35     rate_asked=400.0, rate_achieved=400.0, events=0, files_written=590, files_loaded=0, latency_median_s=, latency_p95_s=, latency_max_s=, backlog_clear_s=None, batches=0, max_rows_per_batch=0, spark_cpu=0.00%, spark_mem=1.809MiB, verdict=BROKEN
+07:32:35 stopping: BROKEN at 400 events/s
+07:32:35 load test finished: docs\evidence\load_test_results.csv
+07:36:17 load test started 2026-12-16 07:36 UTC: rates [400.0, 500.0], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
+07:36:17 --- step 400 events/s for 2 min (cohort cohort_1_load_400_r4)
+cohort   : cohort_1_load_400_r4
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~400 events/s
+Ctrl-C to stop.
+
+  50 batches, 4139 rows, 400 events/s so far
+  100 batches, 7901 rows, 400 events/s so far
+  150 batches, 12091 rows, 400 events/s so far
+  200 batches, 16249 rows, 400 events/s so far
+  250 batches, 20308 rows, 400 events/s so far
+  300 batches, 24236 rows, 400 events/s so far
+  350 batches, 28496 rows, 400 events/s so far
+  400 batches, 32369 rows, 400 events/s so far
+  450 batches, 36523 rows, 400 events/s so far
+  500 batches, 40565 rows, 400 events/s so far
+  550 batches, 44404 rows, 400 events/s so far
+
+achieved 400 events/s against a target of 400, over 120.2s. Well short of the target means the generator itself is the bottleneck.
+
+594 file(s), 48096 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+07:38:32     rate_asked=400.0, rate_achieved=400.0, events=48096, files_written=594, files_loaded=594, latency_median_s=13.6, latency_p95_s=36.6, latency_max_s=43.0, backlog_clear_s=10.4, batches=12, max_rows_per_batch=9751, spark_cpu=181.00%, spark_mem=1.279GiB, verdict=BROKEN
+07:38:32 stopping: BROKEN at 400 events/s
+07:38:32 load test finished: docs\evidence\load_test_results.csv
+07:57:05 load test started 2026-12-16 07:57 UTC: rates [320.0, 400.0, 500.0], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
+07:57:05 --- step 320 events/s for 2 min (cohort cohort_1_load_320_r5)
+cohort   : cohort_1_load_320_r5
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~320 events/s
+Ctrl-C to stop.
+
+  50 batches, 3903 rows, 320 events/s so far
+  100 batches, 8027 rows, 320 events/s so far
+  150 batches, 11941 rows, 320 events/s so far
+  200 batches, 15999 rows, 320 events/s so far
+  250 batches, 20038 rows, 320 events/s so far
+  300 batches, 23992 rows, 320 events/s so far
+  350 batches, 27865 rows, 320 events/s so far
+  400 batches, 31878 rows, 320 events/s so far
+  450 batches, 35896 rows, 320 events/s so far
+
+achieved 320 events/s against a target of 320, over 120.2s. Well short of the target means the generator itself is the bottleneck.
+
+485 file(s), 38459 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+07:59:20     rate_asked=320.0, rate_achieved=320.0, events=38459, files_written=485, files_loaded=485, latency_median_s=14.8, latency_p95_s=36.7, latency_max_s=42.5, backlog_clear_s=9.9, batches=11, max_rows_per_batch=7031, spark_cpu=80.50%, spark_mem=1.471GiB, verdict=BROKEN
+07:59:20 stopping: BROKEN at 320 events/s
+07:59:20 load test finished: docs\evidence\load_test_results.csv
+08:03:34 load test started 2026-12-16 08:03 UTC: rates [250.0, 320.0, 400.0], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
+08:03:34 --- warm-up: 26 events/s for 0.5 min (not recorded)
+08:03:34 --- step 26 events/s for 0.5 min (cohort cohort_1_load_26_warmupr6)
+cohort   : cohort_1_load_26_warmupr6
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 0.5 min, paced to ~26 events/s
+Ctrl-C to stop.
+
+
+achieved 26 events/s against a target of 26, over 30.4s. Well short of the target means the generator itself is the bottleneck.
+
+10 file(s), 791 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+08:04:11     rate_asked=26, rate_achieved=26.0, events=791, files_written=10, files_loaded=10, latency_median_s=16.7, latency_p95_s=26.3, latency_max_s=28.0, backlog_clear_s=3.7, batches=2, max_rows_per_batch=430, spark_cpu=11.03%, spark_mem=529.7MiB, verdict=fresh
+08:04:11 --- step 250 events/s for 2 min (cohort cohort_1_load_250_r6)
+cohort   : cohort_1_load_250_r6
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~250 events/s
+Ctrl-C to stop.
+
+  50 batches, 4070 rows, 250 events/s so far
+  100 batches, 8198 rows, 250 events/s so far
+  150 batches, 12438 rows, 250 events/s so far
+  200 batches, 16577 rows, 250 events/s so far
+  250 batches, 20627 rows, 250 events/s so far
+  300 batches, 24614 rows, 250 events/s so far
+  350 batches, 28792 rows, 250 events/s so far
+
+achieved 250 events/s against a target of 250, over 120.1s. Well short of the target means the generator itself is the bottleneck.
+
+364 file(s), 30021 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+08:06:24     rate_asked=250.0, rate_achieved=250.0, events=30021, files_written=364, files_loaded=364, latency_median_s=8.3, latency_p95_s=11.3, latency_max_s=12.6, backlog_clear_s=8.2, batches=22, max_rows_per_batch=1584, spark_cpu=14.82%, spark_mem=1.077GiB, verdict=fresh
+08:06:39 --- step 320 events/s for 2 min (cohort cohort_1_load_320_r6)
+cohort   : cohort_1_load_320_r6
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~320 events/s
+Ctrl-C to stop.
+
+  50 batches, 3951 rows, 320 events/s so far
+  100 batches, 8099 rows, 320 events/s so far
+  150 batches, 12027 rows, 320 events/s so far
+  200 batches, 15808 rows, 320 events/s so far
+  250 batches, 19617 rows, 320 events/s so far
+  300 batches, 23662 rows, 320 events/s so far
+  350 batches, 27865 rows, 320 events/s so far
+  400 batches, 32106 rows, 320 events/s so far
+  450 batches, 36191 rows, 320 events/s so far
+
+achieved 320 events/s against a target of 320, over 120.2s. Well short of the target means the generator itself is the bottleneck.
+
+480 file(s), 38450 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+08:08:53     rate_asked=320.0, rate_achieved=320.0, events=38450, files_written=480, files_loaded=480, latency_median_s=8.7, latency_p95_s=12.0, latency_max_s=14.1, backlog_clear_s=9.3, batches=22, max_rows_per_batch=2181, spark_cpu=96.72%, spark_mem=1.107GiB, verdict=fresh
+08:09:08 --- step 400 events/s for 2 min (cohort cohort_1_load_400_r6)
+cohort   : cohort_1_load_400_r6
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~400 events/s
+Ctrl-C to stop.
+
+  50 batches, 3770 rows, 400 events/s so far
+  100 batches, 7991 rows, 400 events/s so far
+  150 batches, 11766 rows, 400 events/s so far
+  200 batches, 15798 rows, 400 events/s so far
+  250 batches, 19950 rows, 400 events/s so far
+  300 batches, 23999 rows, 400 events/s so far
+  350 batches, 28184 rows, 400 events/s so far
+  400 batches, 32241 rows, 400 events/s so far
+  450 batches, 36139 rows, 400 events/s so far
+  500 batches, 40274 rows, 400 events/s so far
+  550 batches, 44374 rows, 400 events/s so far
+
+achieved 400 events/s against a target of 400, over 120.2s. Well short of the target means the generator itself is the bottleneck.
+
+597 file(s), 48060 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+08:11:33     rate_asked=400.0, rate_achieved=400.0, events=48060, files_written=597, files_loaded=597, latency_median_s=9.5, latency_p95_s=22.5, latency_max_s=27.4, backlog_clear_s=18.3, batches=20, max_rows_per_batch=4445, spark_cpu=20.10%, spark_mem=1.118GiB, verdict=fresh
+08:11:48 load test finished: docs\evidence\load_test_results.csv
+08:12:56 load test started 2026-12-16 08:12 UTC: rates [500.0, 650.0, 800.0, 1000.0, 1500.0], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
+08:12:56 --- warm-up: 26 events/s for 0.5 min (not recorded)
+08:12:56 --- step 26 events/s for 0.5 min (cohort cohort_1_load_26_warmupr7)
+cohort   : cohort_1_load_26_warmupr7
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 0.5 min, paced to ~26 events/s
+Ctrl-C to stop.
+
+
+achieved 26 events/s against a target of 26, over 30.2s. Well short of the target means the generator itself is the bottleneck.
+
+9 file(s), 786 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+08:13:33     rate_asked=26, rate_achieved=26.0, events=786, files_written=9, files_loaded=9, latency_median_s=6.3, latency_p95_s=9.0, latency_max_s=9.6, backlog_clear_s=2.7, batches=6, max_rows_per_batch=215, spark_cpu=45.09%, spark_mem=1.157GiB, verdict=fresh
+08:13:33 --- step 500 events/s for 2 min (cohort cohort_1_load_500_r7)
+cohort   : cohort_1_load_500_r7
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~500 events/s
+Ctrl-C to stop.
+
+  50 batches, 3898 rows, 500 events/s so far
+  100 batches, 8006 rows, 500 events/s so far
+  150 batches, 12128 rows, 500 events/s so far
+  200 batches, 16316 rows, 500 events/s so far
+  250 batches, 20369 rows, 500 events/s so far
+  300 batches, 24444 rows, 500 events/s so far
+  350 batches, 28626 rows, 500 events/s so far
+  400 batches, 32640 rows, 500 events/s so far
+  450 batches, 36718 rows, 500 events/s so far
+  500 batches, 40627 rows, 500 events/s so far
+  550 batches, 44413 rows, 500 events/s so far
+  600 batches, 48217 rows, 500 events/s so far
+  650 batches, 51994 rows, 500 events/s so far
+  700 batches, 55953 rows, 500 events/s so far
+  750 batches, 59915 rows, 500 events/s so far
+
+achieved 500 events/s against a target of 500, over 120.1s. Well short of the target means the generator itself is the bottleneck.
+
+752 file(s), 60054 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+08:15:53     rate_asked=500.0, rate_achieved=500.0, events=60054, files_written=752, files_loaded=752, latency_median_s=12.1, latency_p95_s=18.4, latency_max_s=20.0, backlog_clear_s=15.2, batches=17, max_rows_per_batch=5360, spark_cpu=106.07%, spark_mem=1.174GiB, verdict=fresh
+08:16:08 --- step 650 events/s for 2 min (cohort cohort_1_load_650_r7)
+cohort   : cohort_1_load_650_r7
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~650 events/s
+Ctrl-C to stop.
+
+  50 batches, 3811 rows, 650 events/s so far
+  100 batches, 7892 rows, 650 events/s so far
+  150 batches, 11840 rows, 650 events/s so far
+  200 batches, 15975 rows, 650 events/s so far
+  250 batches, 19860 rows, 650 events/s so far
+  300 batches, 23683 rows, 650 events/s so far
+  350 batches, 27829 rows, 650 events/s so far
+  400 batches, 31820 rows, 650 events/s so far
+  450 batches, 35864 rows, 650 events/s so far
+  500 batches, 39717 rows, 650 events/s so far
+  550 batches, 43905 rows, 650 events/s so far
+  600 batches, 47740 rows, 650 events/s so far
+  650 batches, 52069 rows, 650 events/s so far
+  700 batches, 56026 rows, 650 events/s so far
+  750 batches, 60171 rows, 650 events/s so far
+  800 batches, 64321 rows, 650 events/s so far
+  850 batches, 68352 rows, 650 events/s so far
+  900 batches, 72171 rows, 650 events/s so far
+  950 batches, 76471 rows, 650 events/s so far
+
+achieved 650 events/s against a target of 650, over 120.0s. Well short of the target means the generator itself is the bottleneck.
+
+968 file(s), 78024 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+08:18:29     rate_asked=650.0, rate_achieved=650.0, events=78024, files_written=968, files_loaded=968, latency_median_s=12.5, latency_p95_s=18.8, latency_max_s=21.2, backlog_clear_s=15.7, batches=16, max_rows_per_batch=6528, spark_cpu=7.15%, spark_mem=1.186GiB, verdict=fresh
+08:18:44 --- step 800 events/s for 2 min (cohort cohort_1_load_800_r7)
+cohort   : cohort_1_load_800_r7
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~800 events/s
+Ctrl-C to stop.
+
+  50 batches, 4062 rows, 800 events/s so far
+  100 batches, 7927 rows, 800 events/s so far
+  150 batches, 11875 rows, 793 events/s so far
+  200 batches, 15799 rows, 800 events/s so far
+  250 batches, 19865 rows, 800 events/s so far
+  300 batches, 23844 rows, 800 events/s so far
+  350 batches, 28055 rows, 800 events/s so far
+  400 batches, 31896 rows, 800 events/s so far
+  450 batches, 35789 rows, 800 events/s so far
+  500 batches, 39710 rows, 800 events/s so far
+  550 batches, 43675 rows, 800 events/s so far
+  600 batches, 47763 rows, 800 events/s so far
+  650 batches, 51605 rows, 800 events/s so far
+  700 batches, 55633 rows, 800 events/s so far
+  750 batches, 59611 rows, 800 events/s so far
+  800 batches, 63509 rows, 800 events/s so far
+  850 batches, 67545 rows, 800 events/s so far
+  900 batches, 71574 rows, 800 events/s so far
+  950 batches, 75455 rows, 800 events/s so far
+  1000 batches, 79567 rows, 800 events/s so far
+  1050 batches, 83779 rows, 800 events/s so far
+  1100 batches, 87993 rows, 800 events/s so far
+  1150 batches, 91853 rows, 800 events/s so far
+  1200 batches, 95848 rows, 800 events/s so far
+
+achieved 800 events/s against a target of 800, over 120.1s. Well short of the target means the generator itself is the bottleneck.
+
+1202 file(s), 96078 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+08:21:06     rate_asked=800.0, rate_achieved=800.0, events=96078, files_written=1202, files_loaded=1202, latency_median_s=18.8, latency_p95_s=27.1, latency_max_s=31.0, backlog_clear_s=14.6, batches=11, max_rows_per_batch=12554, spark_cpu=12.97%, spark_mem=1.193GiB, verdict=fresh
+08:21:21 --- step 1000 events/s for 2 min (cohort cohort_1_load_1000_r7)
+cohort   : cohort_1_load_1000_r7
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~1000 events/s
+Ctrl-C to stop.
+
+  50 batches, 3989 rows, 1,000 events/s so far
+  100 batches, 8137 rows, 1,000 events/s so far
+  150 batches, 12223 rows, 1,000 events/s so far
+  200 batches, 16396 rows, 1,000 events/s so far
+  250 batches, 20524 rows, 1,000 events/s so far
+  300 batches, 24528 rows, 1,000 events/s so far
+  350 batches, 28385 rows, 1,000 events/s so far
+  400 batches, 32415 rows, 1,000 events/s so far
+  450 batches, 36514 rows, 1,000 events/s so far
+  500 batches, 40364 rows, 1,000 events/s so far
+  550 batches, 44246 rows, 1,000 events/s so far
+  600 batches, 48163 rows, 1,000 events/s so far
+  650 batches, 52269 rows, 1,000 events/s so far
+  700 batches, 56371 rows, 1,000 events/s so far
+  750 batches, 60618 rows, 1,000 events/s so far
+  800 batches, 64878 rows, 1,000 events/s so far
+  850 batches, 68660 rows, 1,000 events/s so far
+  900 batches, 72744 rows, 1,000 events/s so far
+  950 batches, 76800 rows, 1,000 events/s so far
+  1000 batches, 80945 rows, 1,000 events/s so far
+  1050 batches, 85067 rows, 1,000 events/s so far
+  1100 batches, 89228 rows, 1,000 events/s so far
+  1150 batches, 93089 rows, 1,000 events/s so far
+  1200 batches, 97028 rows, 1,000 events/s so far
+  1250 batches, 100949 rows, 1,000 events/s so far
+  1300 batches, 104726 rows, 1,000 events/s so far
+  1350 batches, 108939 rows, 1,000 events/s so far
+  1400 batches, 113087 rows, 1,000 events/s so far
+  1450 batches, 116684 rows, 1,000 events/s so far
+
+achieved 1,000 events/s against a target of 1000, over 120.0s. Well short of the target means the generator itself is the bottleneck.
+
+1493 file(s), 120041 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+08:23:55     rate_asked=1000.0, rate_achieved=1000.0, events=120041, files_written=1493, files_loaded=1493, latency_median_s=19.3, latency_p95_s=28.8, latency_max_s=32.3, backlog_clear_s=23.1, batches=11, max_rows_per_batch=15615, spark_cpu=6.93%, spark_mem=1.193GiB, verdict=fresh
+08:24:10 --- step 1500 events/s for 2 min (cohort cohort_1_load_1500_r7)
+cohort   : cohort_1_load_1500_r7
+landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+duration : 2 min, paced to ~1500 events/s
+Ctrl-C to stop.
+
+  50 batches, 3995 rows, 1,500 events/s so far
+  100 batches, 7912 rows, 1,500 events/s so far
+  150 batches, 11927 rows, 1,500 events/s so far
+  200 batches, 16006 rows, 1,500 events/s so far
+  250 batches, 20258 rows, 1,500 events/s so far
+  300 batches, 24026 rows, 1,500 events/s so far
+  350 batches, 28032 rows, 1,500 events/s so far
+  400 batches, 32067 rows, 1,500 events/s so far
+  450 batches, 35944 rows, 1,500 events/s so far
+  500 batches, 39912 rows, 1,500 events/s so far
+  550 batches, 43755 rows, 1,500 events/s so far
+  600 batches, 47805 rows, 1,500 events/s so far
+  650 batches, 51887 rows, 1,500 events/s so far
+  700 batches, 55986 rows, 1,500 events/s so far
+  750 batches, 59970 rows, 1,500 events/s so far
+  800 batches, 64282 rows, 1,500 events/s so far
+  850 batches, 68252 rows, 1,500 events/s so far
+  900 batches, 72374 rows, 1,500 events/s so far
+  950 batches, 76584 rows, 1,500 events/s so far
+  1000 batches, 80226 rows, 1,500 events/s so far
+  1050 batches, 84300 rows, 1,500 events/s so far
+  1100 batches, 88138 rows, 1,500 events/s so far
+  1150 batches, 92365 rows, 1,500 events/s so far
+  1200 batches, 96435 rows, 1,500 events/s so far
+  1250 batches, 100711 rows, 1,500 events/s so far
+  1300 batches, 104783 rows, 1,500 events/s so far
+  1350 batches, 108910 rows, 1,500 events/s so far
+  1400 batches, 112871 rows, 1,500 events/s so far
+  1450 batches, 117027 rows, 1,500 events/s so far
+  1500 batches, 121099 rows, 1,500 events/s so far
+  1550 batches, 125201 rows, 1,500 events/s so far
+  1600 batches, 129243 rows, 1,500 events/s so far
+  1650 batches, 133558 rows, 1,500 events/s so far
+  1700 batches, 137500 rows, 1,500 events/s so far
+  1750 batches, 141558 rows, 1,500 events/s so far
+  1800 batches, 145826 rows, 1,500 events/s so far
+  1850 batches, 150100 rows, 1,500 events/s so far
+  1900 batches, 154197 rows, 1,500 events/s so far
+  1950 batches, 158088 rows, 1,500 events/s so far
+  2000 batches, 162751 rows, 1,500 events/s so far
+  2050 batches, 166995 rows, 1,500 events/s so far
+  2100 batches, 170830 rows, 1,500 events/s so far
+  2150 batches, 174787 rows, 1,500 events/s so far
+  2200 batches, 179112 rows, 1,500 events/s so far
+
+achieved 1,500 events/s against a target of 1500, over 120.0s. Well short of the target means the generator itself is the bottleneck.
+
+2211 file(s), 180073 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+08:26:51     rate_asked=1500.0, rate_achieved=1500.0, events=180073, files_written=2211, files_loaded=2211, latency_median_s=36.1, latency_p95_s=54.0, latency_max_s=57.3, backlog_clear_s=32.1, batches=7, max_rows_per_batch=38765, spark_cpu=140.95%, spark_mem=1.201GiB, verdict=BROKEN
+08:26:51 stopping: BROKEN at 1500 events/s
+08:26:51 load test finished: docs\evidence\load_test_results.csv

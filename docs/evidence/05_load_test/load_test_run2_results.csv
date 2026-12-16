@@ -1,0 +1,4 @@
+run,rate_asked,rate_achieved,events,files_written,files_loaded,latency_median_s,latency_p95_s,latency_max_s,backlog_clear_s,batches,max_rows_per_batch,spark_cpu,spark_mem,verdict
+2026-12-15 16:25 UTC,250.0,250.0,30035,367,367,13.4,19.2,21.5,10.5,14,2855,128.83%,1.274GiB,fresh
+2026-12-15 16:25 UTC,320.0,320.0,38421,484,484,18.2,25.5,29.6,15.1,11,5302,65.34%,1.325GiB,fresh
+2026-12-15 16:25 UTC,400.0,400.0,48081,601,601,19.0,27.0,30.8,17.2,11,5814,121.70%,1.332GiB,fresh

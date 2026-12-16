@@ -1,0 +1,6 @@
+rate_asked,rate_achieved,events,files_written,files_loaded,latency_median_s,latency_p95_s,latency_max_s,backlog_clear_s,batches,max_rows_per_batch,spark_cpu,spark_mem,verdict
+26,26.0,3141,37,37,5.2,15.8,17.2,2.4,23,424,1.98%,1.19GiB,fresh
+50,50.0,6061,72,72,4.6,6.8,7.4,4.0,25,309,201.73%,1.237GiB,fresh
+80,80.0,9667,122,122,5.7,11.5,14.1,8.6,24,757,21.22%,1.25GiB,fresh
+160,160.0,19211,231,231,5.9,8.4,9.3,6.9,25,882,56.54%,1.264GiB,fresh
+400,400.0,48081,601,601,12.1,30.4,34.3,22.8,17,6415,8.70%,1.274GiB,BROKEN
