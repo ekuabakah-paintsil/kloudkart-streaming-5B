@@ -17,7 +17,7 @@
 #
 # Without --profile auto nothing here starts, so the manual way of running
 # (docker compose exec spark spark-submit ...) still works. Don't use both at
-# once: Spark refuses two jobs on one checkpoint (runbook section 9).
+# once: a second copy of the job refuses to start (D-41, runbook section 9).
 
 services:
   pipeline:
