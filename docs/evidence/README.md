@@ -16,3 +16,5 @@ by file name; this table says which folder it is in.
 | `07_incident` | Damaged-checkpoint incident excerpt; one-job-per-stream lock test | `postmortem.md`, D-41 |
 | `08_drill2` | Scoreboard change shipped mid-feed, with its checks | `postmortem.md`, D-42 |
 | `09_kafka` | Stretch: the same job reading a Kafka topic, with a replay | ADR-005 |
+| `10_drill1` | Drill 1: job killed mid-batch, restarted by hand from the runbook | runbook 6, `postmortem.md` |
+| `11_new_checkpoint` | Forced new checkpoint (`events_v2`): history re-read, duplicate-safe | runbook 8.1, `postmortem.md` |
