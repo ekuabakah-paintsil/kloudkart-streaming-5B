@@ -1,0 +1,121 @@
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+26/12/15 13:11:19 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+13:11:28 batch 0: 106 rows -> 103 loaded, 3 quarantined, 0 duplicate (10.9 s)
+26/12/15 13:11:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 13656 milliseconds
+13:11:31 batch 1: 395 rows -> 386 loaded, 7 quarantined, 2 duplicate (2.7 s)
+13:11:34 batch 2: 53 rows -> 52 loaded, 1 quarantined, 0 duplicate (2.1 s)
+13:11:37 batch 3: 83 rows -> 78 loaded, 2 quarantined, 3 duplicate (2.0 s)
+13:11:43 batch 4: 112 rows -> 110 loaded, 2 quarantined, 0 duplicate (2.0 s)
+13:11:47 batch 5: 142 rows -> 140 loaded, 2 quarantined, 0 duplicate (1.6 s)
+13:11:51 batch 6: 93 rows -> 86 loaded, 7 quarantined, 0 duplicate (0.9 s)
+13:11:56 batch 7: 96 rows -> 90 loaded, 6 quarantined, 0 duplicate (1.3 s)
+13:12:01 batch 8: 216 rows -> 207 loaded, 8 quarantined, 1 duplicate (1.1 s)
+13:12:06 batch 9: 184 rows -> 181 loaded, 3 quarantined, 0 duplicate (1.1 s)
+13:12:11 batch 10: 40 rows -> 37 loaded, 3 quarantined, 0 duplicate (1.0 s)
+13:12:16 batch 11: 144 rows -> 137 loaded, 7 quarantined, 0 duplicate (1.1 s)
+13:12:21 batch 12: 155 rows -> 149 loaded, 2 quarantined, 4 duplicate (0.9 s)
+13:12:26 batch 13: 60 rows -> 55 loaded, 2 quarantined, 3 duplicate (1.0 s)
+13:12:31 batch 14: 172 rows -> 168 loaded, 1 quarantined, 3 duplicate (1.0 s)
+13:12:36 batch 15: 165 rows -> 160 loaded, 5 quarantined, 0 duplicate (1.2 s)
+13:12:41 batch 16: 103 rows -> 101 loaded, 0 quarantined, 2 duplicate (0.7 s)
+13:12:46 batch 17: 194 rows -> 180 loaded, 10 quarantined, 4 duplicate (0.9 s)
+13:12:51 batch 18: 224 rows -> 221 loaded, 3 quarantined, 0 duplicate (0.8 s)
+13:12:56 batch 19: 41 rows -> 39 loaded, 2 quarantined, 0 duplicate (1.2 s)
+13:13:01 batch 20: 133 rows -> 127 loaded, 6 quarantined, 0 duplicate (1.0 s)
+13:13:06 batch 21: 149 rows -> 147 loaded, 2 quarantined, 0 duplicate (1.0 s)
+13:13:11 batch 22: 115 rows -> 112 loaded, 3 quarantined, 0 duplicate (0.9 s)
+13:13:16 batch 23: 105 rows -> 101 loaded, 4 quarantined, 0 duplicate (0.8 s)
+13:13:21 batch 24: 194 rows -> 191 loaded, 3 quarantined, 0 duplicate (0.9 s)
+13:13:26 batch 25: 43 rows -> 42 loaded, 1 quarantined, 0 duplicate (0.9 s)
+13:13:31 batch 26: 132 rows -> 127 loaded, 5 quarantined, 0 duplicate (1.0 s)
+13:13:36 batch 27: 169 rows -> 164 loaded, 5 quarantined, 0 duplicate (1.1 s)
+13:13:41 batch 28: 117 rows -> 113 loaded, 4 quarantined, 0 duplicate (1.1 s)
+13:13:46 batch 29: 143 rows -> 139 loaded, 4 quarantined, 0 duplicate (0.7 s)
+13:13:51 batch 30: 147 rows -> 143 loaded, 4 quarantined, 0 duplicate (0.8 s)
+13:13:56 batch 31: 50 rows -> 49 loaded, 1 quarantined, 0 duplicate (0.8 s)
+13:14:01 batch 32: 145 rows -> 138 loaded, 3 quarantined, 4 duplicate (0.8 s)
+13:14:06 batch 33: 192 rows -> 188 loaded, 4 quarantined, 0 duplicate (0.9 s)
+13:14:11 batch 34: 56 rows -> 56 loaded, 0 quarantined, 0 duplicate (1.0 s)
+13:14:16 batch 35: 169 rows -> 162 loaded, 7 quarantined, 0 duplicate (0.9 s)
+13:14:21 batch 36: 67 rows -> 64 loaded, 3 quarantined, 0 duplicate (1.0 s)
+13:14:26 batch 37: 223 rows -> 211 loaded, 9 quarantined, 3 duplicate (1.0 s)
+13:14:31 batch 38: 197 rows -> 189 loaded, 5 quarantined, 3 duplicate (0.8 s)
+13:14:36 batch 39: 72 rows -> 70 loaded, 2 quarantined, 0 duplicate (0.9 s)
+13:14:41 batch 40: 143 rows -> 139 loaded, 4 quarantined, 0 duplicate (0.8 s)
+13:14:46 batch 41: 129 rows -> 124 loaded, 4 quarantined, 1 duplicate (0.9 s)
+13:14:51 batch 42: 59 rows -> 59 loaded, 0 quarantined, 0 duplicate (1.0 s)
+13:14:56 batch 43: 121 rows -> 120 loaded, 1 quarantined, 0 duplicate (1.1 s)
+13:15:02 batch 44: 159 rows -> 153 loaded, 6 quarantined, 0 duplicate (1.2 s)
+13:15:06 batch 45: 97 rows -> 89 loaded, 5 quarantined, 3 duplicate (1.0 s)
+13:15:11 batch 46: 161 rows -> 154 loaded, 4 quarantined, 3 duplicate (0.8 s)
+13:15:16 batch 47: 172 rows -> 170 loaded, 2 quarantined, 0 duplicate (0.7 s)
+13:15:21 batch 48: 74 rows -> 72 loaded, 2 quarantined, 0 duplicate (0.9 s)
+13:15:27 batch 49: 170 rows -> 164 loaded, 2 quarantined, 4 duplicate (1.2 s)
+13:15:31 batch 50: 130 rows -> 122 loaded, 4 quarantined, 4 duplicate (0.8 s)
+13:15:36 batch 51: 88 rows -> 84 loaded, 4 quarantined, 0 duplicate (0.8 s)
+13:15:41 batch 52: 172 rows -> 170 loaded, 2 quarantined, 0 duplicate (0.7 s)
+13:15:46 batch 53: 96 rows -> 89 loaded, 4 quarantined, 3 duplicate (0.7 s)
+13:15:51 batch 54: 56 rows -> 54 loaded, 2 quarantined, 0 duplicate (0.8 s)
+13:15:56 batch 55: 130 rows -> 126 loaded, 2 quarantined, 2 duplicate (1.0 s)
+13:16:01 batch 56: 186 rows -> 175 loaded, 7 quarantined, 4 duplicate (0.9 s)
+13:16:07 batch 57: 97 rows -> 95 loaded, 2 quarantined, 0 duplicate (1.0 s)
+13:16:11 batch 58: 169 rows -> 163 loaded, 4 quarantined, 2 duplicate (1.0 s)
+13:16:17 batch 59: 91 rows -> 89 loaded, 2 quarantined, 0 duplicate (0.8 s)
+13:16:46 batch 60: 283 rows -> 0 loaded, 0 quarantined, 283 duplicate (0.9 s)
+13:16:52 batch 61: 1049 rows -> 0 loaded, 0 quarantined, 1049 duplicate (1.1 s)
+13:16:57 batch 62: 941 rows -> 0 loaded, 0 quarantined, 941 duplicate (1.0 s)
+13:17:02 batch 63: 902 rows -> 0 loaded, 0 quarantined, 902 duplicate (1.2 s)
+13:17:07 batch 64: 729 rows -> 0 loaded, 0 quarantined, 729 duplicate (1.2 s)
+^CERROR:root:Exception while sending command.
+Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 535, in send_command
+    answer = smart_decode(self.stream.readline()[:-1])
+RuntimeError: reentrant call inside <_io.BufferedReader name=6>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1038, in send_command
+    response = connection.send_command(command)
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 566, in send_command
+    raise Py4JNetworkError(
+py4j.protocol.Py4JNetworkError: Error while sending or receiving
+ERROR:root:Exception while sending command.
+Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 535, in send_command
+    answer = smart_decode(self.stream.readline()[:-1])
+  File "/usr/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/core/context.py", line 408, in signal_handler
+    self.cancelAllJobs()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/core/context.py", line 2506, in cancelAllJobs
+    self._jsc.sc().cancelAllJobs()
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 263, in deco
+    return f(*a, **kw)
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 335, in get_return_value
+    raise Py4JError(
+py4j.protocol.Py4JError: An error occurred while calling o21.sc
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1038, in send_command
+    response = connection.send_command(command)
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/clientserver.py", line 566, in send_command
+    raise Py4JNetworkError(
+py4j.protocol.Py4JNetworkError: Error while sending or receiving
+Traceback (most recent call last):
+  File "/opt/kloudkart/jobs/stream_events.py", line 205, in <module>
+    main()
+  File "/opt/kloudkart/jobs/stream_events.py", line 201, in main
+    query.awaitTermination()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/streaming/query.py", line 225, in awaitTermination
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 263, in deco
+  File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 335, in get_return_value
+py4j.protocol.Py4JError: An error occurred while calling o66.awaitTermination
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
