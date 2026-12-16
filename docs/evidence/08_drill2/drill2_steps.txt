@@ -1,0 +1,15 @@
+﻿1 change requested: scoreboard in 5-min windows by category and city   09:41:11
+pipeline-1  | 09:41:01 batch 67: 123 rows -> 114 loaded, 5 quarantined, 4 duplicate (0.6 s)
+pipeline-1  | 09:41:07 batch 68: 84 rows -> 82 loaded, 2 quarantined, 0 duplicate (1.4 s)
+2 job stopped   09:41:33
+CREATE TABLE
+LOCK TABLE
+TRUNCATE TABLE
+INSERT 0 367
+CREATE FUNCTION
+3 change applied   09:41:41
+4 job started   09:41:52
+pipeline-1  | 09:42:31 batch 76: 76 rows -> 75 loaded, 1 quarantined, 0 duplicate (0.9 s)
+pipeline-1  | 09:42:36 batch 77: 120 rows -> 113 loaded, 4 quarantined, 3 duplicate (0.8 s)
+pipeline-1  | 09:42:41 batch 78: 104 rows -> 101 loaded, 1 quarantined, 2 duplicate (1.1 s)
+pipeline-1  | 09:42:47 batch 79: 214 rows -> 204 loaded, 10 quarantined, 0 duplicate (1.2 s)

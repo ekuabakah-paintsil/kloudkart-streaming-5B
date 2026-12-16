@@ -1,0 +1,148 @@
+﻿
+== files
+       200  total files
+       196  with header
+         4  NO header line
+         1  header has extra columns: ab_variant
+         1  missing sequence numbers: 1,82
+
+== row width
+     15781  12 fields
+        81  13 fields
+         9  7 fields
+         7  9 fields
+         6  5 fields
+         5  8 fields
+         5  6 fields
+         4  11 fields
+         4  4 fields
+         1  10 fields
+
+== event_time format
+     12621  YYYY-MM-DD HH:MM:SS
+      2096  ISO 8601 with offset
+       851  epoch milliseconds
+       251  DD/MM/YYYY HH:MM
+        38  unparseable
+         5  blank
+
+== lateness vs file time
+     14955  up to 30 s
+       461  2-30 min
+       177  30 s-2 min
+        63  over 3 h
+         3  30 min-3 h
+
+== event_type spelling
+      6748  view
+      2238  View
+      2212  PAGE_VIEW
+      2190  product_view
+      1193  add_to_cart
+       416  cart_add
+       401  AddToCart
+       235  purchase
+        80  PURCHASE
+        77  checkout
+        72  Purchase
+
+== category spelling
+      4903  Phones and Accessories
+      3672  Groceries
+      3640  Appliances
+      3570  Fashion
+        22  fashion
+        16  phones & accessories
+        15  PHONES AND ACCESSORIES
+        12  Phones and accessories
+        12  Groceries 
+
+== currency
+     15713  GHS
+       149  GHp
+        88    GHp rows priced ~100x the GHS price
+
+== unit_price unparseable
+        28  1,240.00
+        19  null
+        18  N/A
+        17  GHS 240.00
+        14  (blank)
+
+== quantity
+     15774  1-5
+        34  -1
+        29  -2
+        25  0
+
+== product_id
+     15754  in catalogue
+        60  blank
+        48  not in catalogue
+
+== session_id
+     15786  present
+        76  blank
+
+== customer_id
+      9104  present
+      6758  blank (guest?)
+
+== device
+      8068  android
+      2660  ios
+      2573  mobile_web
+      2561  desktop
+
+== city
+      3058  Accra
+      1716  Cape Coast
+      1617  Ho
+      1614  Tema
+      1604  Kumasi
+      1589  Sunyani
+      1565  Takoradi
+      1542  Lagos
+      1520  Tamale
+         8  Accra, Greater Accra
+         7  Kumasi, Greater Accra
+         5  Sunyani, Greater Accra
+         4  Takoradi, Greater Accra
+         3  Tema, Greater Accra
+         3  Ho, Greater Accra
+         3  Cape Coast, Greater Accra
+         2  Lagos, Greater Accra
+         2  Tamale, Greater Accra
+
+== catalogue: 26 product ids, 9001-9026
+
+== RECONCILIATION: every data row in exactly one bucket
+        41  1 malformed: too few fields
+       115  2 duplicate: exact copy of an earlier row
+        46  3 duplicate id: same event_id, different content
+        42  4 event_time blank or unparseable
+        94  5 unit_price blank or not a number
+        87  6 quantity zero or negative
+       103  7 product_id blank or not in catalogue
+        72  8 session_id blank
+     15303  9 usable (may still need normalising)
+     15903  TOTAL data rows (header lines excluded)
+     15903  rows read from files  <- must equal the TOTAL above
+
+== purchases by bucket (value = quantity x unit_price, as written)
+               3  2 duplicate: exact copy of an earlier row | rows
+        3,257.51  2 duplicate: exact copy of an earlier row | value as written
+               1  3 duplicate id: same event_id, different content | rows
+        2,702.68  3 duplicate id: same event_id, different content | value as written
+               1  4 event_time blank or unparseable | rows
+        2,435.47  4 event_time blank or unparseable | value as written
+               4  5 unit_price blank or not a number | rows
+               4  6 quantity zero or negative | rows
+      -12,035.68  6 quantity zero or negative | value as written
+               3  7 product_id blank or not in catalogue | rows
+        7,374.70  7 product_id blank or not in catalogue | value as written
+               2  8 session_id blank | rows
+        3,726.16  8 session_id blank | value as written
+             446  9 usable (may still need normalising) | rows
+      947,752.12  9 usable (may still need normalising) | value as written
+      129,259.00  9 usable (may still need normalising) | value as written, of which GHp (100x)

@@ -1,0 +1,17 @@
+﻿== A. scoreboard_v2 = a fresh count of raw_events per 5-min window, category, city (0 rows = exact)
+ window_start | category | city | views | raw_views | cart_adds | raw_cart_adds | purchases | raw_purchases 
+--------------+----------+------+-------+-----------+-----------+---------------+-----------+---------------
+(0 rows)
+
+== B. old and new scoreboards agree on the grand totals (must be t, t, t)
+ views_match | cart_adds_match | purchases_match 
+-------------+-----------------+-----------------
+ t           | t               | t
+(1 row)
+
+== C. the switch-over: when the history was rebuilt, and what was counted live after it
+          rebuilt_at           | batches_since | events_counted_live | raw_events_now 
+-------------------------------+---------------+---------------------+----------------
+ 2026-12-16 09:41:41.432936+00 |            34 |                5632 |          15376
+(1 row)
+
