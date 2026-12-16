@@ -1,0 +1,19 @@
+﻿watcher-1  | 08:57:05 watching /opt/kloudkart/landing for stream events_v1: threshold 30 s, check every 10 s, email to oncall@kloudkart.local
+watcher-1  | 08:57:05 check: lag 0 s, 0 files waiting to load, fresh
+watcher-1  | 08:58:05 check: lag 8 s, 1 files waiting to load, fresh
+watcher-1  | 08:59:06 check: lag 6 s, 0 files waiting to load, fresh
+watcher-1  | 08:59:46 EMAIL sent: [Kloud Kart] Numbers are STALE: 40 s behind (limit 30 s)
+watcher-1  | 08:59:46 STALE: incident opened (40 s, 14 files waiting to load)
+watcher-1  | 09:00:06 check: lag 60 s, 20 files waiting to load, INCIDENT OPEN
+watcher-1  | 09:01:07 check: lag 121 s, 41 files waiting to load, INCIDENT OPEN
+watcher-1  | 09:02:09 check: lag 182 s, 54 files waiting to load, INCIDENT OPEN
+watcher-1  | 09:03:09 check: lag 243 s, 54 files waiting to load, INCIDENT OPEN
+watcher-1  | 09:04:10 check: lag 304 s, 54 files waiting to load, INCIDENT OPEN
+watcher-1  | 09:05:11 check: lag 365 s, 54 files waiting to load, INCIDENT OPEN
+watcher-1  | 09:07:19 watching /opt/kloudkart/landing for stream events_v1: threshold 30 s, check every 10 s, email to oncall@kloudkart.local
+watcher-1  | 09:07:19 check: lag 0 s, 0 files waiting to load, fresh
+watcher-1  | 09:08:19 check: lag 5 s, 1 files waiting to load, fresh
+watcher-1  | 09:09:20 check: lag 12 s, 4 files waiting to load, fresh
+watcher-1  | 09:10:20 check: lag 6 s, 2 files waiting to load, fresh
+watcher-1  | 09:11:20 check: lag 6 s, 2 files waiting to load, fresh
+watcher-1  | 09:12:21 check: lag 0 s, 0 files waiting to load, fresh
