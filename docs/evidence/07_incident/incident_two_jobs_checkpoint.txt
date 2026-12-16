@@ -1,0 +1,63 @@
+Incident evidence: leftover job + reset -> damaged checkpoint -> crash loop (16 Dec 2026)
+Excerpt of the automatic-restart test's first attempt (logs collected 09:04 UTC).
+Full context: docs/postmortem.md
+
+== pipeline service: key lines (times UTC)
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+08:58:01 batch 0: 106 rows -> 0 loaded, 0 quarantined, 106 duplicate (8.2 s)
+08:58:05 batch 1: 308 rows -> 148 loaded, 1 quarantined, 159 duplicate (2.2 s)
+08:58:07 batch 2: 87 rows -> 84 loaded, 3 quarantined, 0 duplicate (1.3 s)
+08:58:11 batch 3: 136 rows -> 130 loaded, 3 quarantined, 3 duplicate (1.1 s)
+08:58:16 batch 4: 112 rows -> 110 loaded, 2 quarantined, 0 duplicate (0.9 s)
+08:58:21 batch 5: 142 rows -> 140 loaded, 2 quarantined, 0 duplicate (0.9 s)
+08:58:26 batch 6: 93 rows -> 86 loaded, 7 quarantined, 0 duplicate (1.1 s)
+08:58:31 batch 7: 96 rows -> 90 loaded, 6 quarantined, 0 duplicate (1.0 s)
+08:58:36 batch 8: 216 rows -> 207 loaded, 8 quarantined, 1 duplicate (1.1 s)
+08:58:41 batch 9: 184 rows -> 181 loaded, 3 quarantined, 0 duplicate (1.0 s)
+08:58:46 batch 10: 40 rows -> 37 loaded, 3 quarantined, 0 duplicate (1.0 s)
+08:58:51 batch 11: 144 rows -> 137 loaded, 7 quarantined, 0 duplicate (1.1 s)
+08:58:56 batch 12: 155 rows -> 149 loaded, 2 quarantined, 4 duplicate (0.7 s)
+08:59:01 batch 13: 60 rows -> 55 loaded, 2 quarantined, 3 duplicate (0.6 s)
+08:59:06 batch 14: 172 rows -> 168 loaded, 1 quarantined, 3 duplicate (0.6 s)
+26/12/16 08:59:11 ERROR MicroBatchExecution: Query events_v1 [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = deeea69e-0088-4e81-9a2e-e3e971d2829d] terminated with error
+org.apache.spark.sql.execution.streaming.sources.ForeachBatchUserFuncException: [FOREACH_BATCH_USER_FUNCTION_ERROR] An error occurred in the user provided function in foreach batch sink. Reason: Error while sending a command. SQLSTATE: 39000
+Caused by: py4j.Py4JException: Error while sending a command.
+Caused by: py4j.Py4JNetworkException: Error while sending a command: c
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+26/12/16 08:59:24 ERROR MicroBatchExecution: Query events_v1 [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = a5abaac6-d346-47f2-878e-80c3a2b4bfac] terminated with error
+java.lang.IllegalStateException: file:/opt/kloudkart/checkpoints/events_v1/sources/0/299.compact doesn't exist (latestId: 308, compactInterval: 10)
+pyspark.errors.exceptions.captured.StreamingQueryException: [STREAM_FAILED] Query [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = a5abaac6-d346-47f2-878e-80c3a2b4bfac] terminated with exception: file:/opt/kloudkart/checkpoints/events_v1/sources/0/299.compact doesn't exist (latestId: 308, compactInterval: 10) SQLSTATE: XXKST
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+26/12/16 08:59:36 ERROR MicroBatchExecution: Query events_v1 [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = 4ee33aa3-ba50-41e9-a837-85a60d9b4aca] terminated with error
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+26/12/16 08:59:48 ERROR MicroBatchExecution: Query events_v1 [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = 9b896ab7-76e8-4654-abf2-eb009e50f63f] terminated with error
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+26/12/16 09:00:01 ERROR MicroBatchExecution: Query events_v1 [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = ed779817-0544-456b-b6a2-436e2c01759e] terminated with error
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+26/12/16 09:00:14 ERROR MicroBatchExecution: Query events_v1 [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = 26f4f421-7491-4cb1-84e4-02c6ea3dfda0] terminated with error
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+26/12/16 09:00:26 ERROR MicroBatchExecution: Query events_v1 [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = c102db3b-07be-481d-8302-0e99476fe45e] terminated with error
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+26/12/16 09:00:41 ERROR MicroBatchExecution: Query events_v1 [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = 4037dd7e-2d15-4a67-921b-3dd2edbecab0] terminated with error
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+26/12/16 09:00:56 ERROR MicroBatchExecution: Query events_v1 [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = bf93aa5e-ae10-450d-be67-43e176b13c26] terminated with error
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+26/12/16 09:01:18 ERROR MicroBatchExecution: Query events_v1 [id = 59f0aca7-4b3c-4304-a07c-7f0377e5e8f7, runId = 590abdb8-4d66-41ae-9b40-665b9adbd650] terminated with error
+   ... the same 'doesn't exist (latestId: 308)' crash repeats on every automatic restart, about every 12 s ...
+   restarts counted by Docker before the stop: 14
+
+== watcher service (complete)
+﻿watcher-1  | 08:57:05 watching /opt/kloudkart/landing for stream events_v1: threshold 30 s, check every 10 s, email to oncall@kloudkart.local
+08:57:05 check: lag 0 s, 0 files waiting to load, fresh
+08:58:05 check: lag 8 s, 1 files waiting to load, fresh
+08:59:06 check: lag 6 s, 0 files waiting to load, fresh
+08:59:46 EMAIL sent: [Kloud Kart] Numbers are STALE: 40 s behind (limit 30 s)
+08:59:46 STALE: incident opened (40 s, 14 files waiting to load)
+09:00:06 check: lag 60 s, 20 files waiting to load, INCIDENT OPEN
+09:01:07 check: lag 121 s, 41 files waiting to load, INCIDENT OPEN
+09:02:09 check: lag 182 s, 54 files waiting to load, INCIDENT OPEN
+
+== check_db after the attempt (09:04): 26 of 80 files loaded
+ files | rows_total | loaded | quarantined | duplicate | adds_up
+    26 |       2051 |   1979 |          56 |        16 | t
+ scoreboard vs recount: 0 rows differ; staging_empty: f
