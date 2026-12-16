@@ -173,12 +173,13 @@ is late, not wrong.
    - The profile's **TOTAL** must equal `rows_total` in check 1 (once the
      job has caught up, i.e. section 4.2 shows the same newest file).
    - Check 1 `adds_up` = **t**, check 2 all **t**, check 3 **0 rows**.
-6. **Save the evidence** with the time in the name:
+6. **Save the evidence** in its own folder (as done for Drill 1, `10_drill1`):
    ```powershell
-   Get-Content tools\check_db.sql -Raw | docker compose exec -T db psql -U kloudkart -d kloudkart | Set-Content -Encoding utf8 docs\evidence\drill1_check_db.txt
-   docker compose exec -T db psql -U kloudkart -d kloudkart -c "\copy (SELECT * FROM batch_log ORDER BY batch_id) TO STDOUT WITH CSV HEADER" | Set-Content -Encoding utf8 docs\evidence\drill1_batch_log.csv
+   Get-Content tools\check_db.sql -Raw | docker compose exec -T db psql -U kloudkart -d kloudkart | Set-Content -Encoding utf8 docs\evidence\10_drill1\drill1_check_db.txt
+   python tools\profile_feed.py .\landing | Set-Content -Encoding utf8 docs\evidence\10_drill1\drill1_profile.txt
    ```
-   Copy the job terminal's output into `docs\evidence\drill1_job_log.txt`.
+   Add the step 2 output and the first batch lines after the restart to
+   `docs\evidence\10_drill1\drill1_state.txt`.
 
 **Why this is safe:** each batch is written in one database transaction
 (ADR-001). A batch is either fully in the database or not at all, and the
