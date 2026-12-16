@@ -1,0 +1,5 @@
+﻿ batches | files | rows_total | loaded | quarantined | duplicate 
+---------+-------+------------+--------+-------------+-----------
+       1 |   260 |      20633 |      0 |           0 |     20633
+(1 row)
+
