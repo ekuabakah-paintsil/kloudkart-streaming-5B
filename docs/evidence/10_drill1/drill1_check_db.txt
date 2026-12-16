@@ -1,0 +1,41 @@
+﻿== 1. every row that landed, and where it went (must add up)
+ files | rows_total | loaded | quarantined | duplicate | adds_up 
+-------+------------+--------+-------------+-----------+---------
+   430 |      34610 |  25732 |         700 |      8178 | t
+(1 row)
+
+== 2. the tables agree with the per-file record
+ raw_matches | quarantine_matches | staging_empty 
+-------------+--------------------+---------------
+ t           | t                  | t
+(1 row)
+
+== 3. scoreboard = a fresh count of raw_events, minute by minute (0 rows = exact)
+ minute | category | views | raw_views | cart_adds | raw_cart_adds | purchases | raw_purchases 
+--------+----------+-------+-----------+-----------+---------------+-----------+---------------
+(0 rows)
+
+== 4. why rows were quarantined
+                   reason                    | count 
+---------------------------------------------+-------
+ F-10 product_id blank or not in catalogue   |   173
+ F-08 unit_price blank or not a number       |   168
+ F-07 quantity zero or negative              |   136
+ F-06 event_id reused with different content |    83
+ F-11 event_time blank or unreadable         |    71
+ F-09 truncated row                          |    69
+(6 rows)
+
+== 5. landed-to-queryable time per file, in seconds
+ files | min_s | median_s | p95_s | max_s 
+-------+-------+----------+-------+-------
+   430 |   1.1 |      4.9 |  47.9 |  94.9
+(1 row)
+
+== 6. Finance figure: purchases per day
+    day     | purchases | units | value_ghs  
+------------+-----------+-------+------------
+ 2026-12-15 |         2 |     3 |     335.47
+ 2026-12-16 |       769 |  1078 | 1529767.31
+(2 rows)
+

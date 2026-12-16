@@ -1,0 +1,14 @@
+﻿crash requested 10:50:05
+waiting for a batch to start writing (needs files landing) ...
+10:50:08 killed job process(es) [60] with SIGKILL
+started:  118
+finished: 117
+ last_batch_in_db | rows_left_in_staging 
+------------------+----------------------
+              117 |                  204
+(1 row)
+
+streaming /opt/kloudkart/landing -> PostgreSQL as events_v1, every 5 seconds
+10:51:26 batch 118: 204 rows -> 193 loaded, 7 quarantined, 4 duplicate (6.3 s)
+10:51:38 batch 119: 2279 rows -> 2206 loaded, 58 quarantined, 15 duplicate (4.9 s)
+10:51:46 batch 120: 228 rows -> 222 loaded, 5 quarantined, 1 duplicate (1.6 s)
