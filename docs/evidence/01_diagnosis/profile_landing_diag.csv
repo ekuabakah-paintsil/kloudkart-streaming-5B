@@ -1,0 +1,117 @@
+section,value,rows
+files,total files,598
+files,with header,587
+files,re-upload: same bytes as an earlier file,199
+files,NO header line,11
+files,header has extra columns: ab_variant,10
+files,missing sequence numbers: 1,1
+row width,12 fields,46515
+row width,13 fields,806
+row width,8 fields,19
+row width,4 fields,19
+row width,7 fields,16
+row width,5 fields,15
+row width,10 fields,15
+row width,9 fields,12
+row width,6 fields,12
+row width,11 fields,8
+event_time format,YYYY-MM-DD HH:MM:SS,37692
+event_time format,ISO 8601 with offset,6123
+event_time format,epoch milliseconds,2600
+event_time format,DD/MM/YYYY HH:MM,776
+event_time format,unparseable,101
+event_time format,blank,29
+lateness vs file time,up to 30 s,29620
+lateness vs file time,2-30 min,900
+lateness vs file time,30 s-2 min,392
+lateness vs file time,over 3 h,120
+lateness vs file time,30 min-3 h,8
+event_type spelling,view,19637
+event_type spelling,product_view,6743
+event_type spelling,View,6709
+event_type spelling,PAGE_VIEW,6689
+event_type spelling,add_to_cart,3663
+event_type spelling,cart_add,1317
+event_type spelling,AddToCart,1226
+event_type spelling,purchase,710
+event_type spelling,PURCHASE,218
+event_type spelling,Purchase,210
+event_type spelling,checkout,199
+category spelling,Phones and Accessories,14251
+category spelling,Groceries,11083
+category spelling,Appliances,11026
+category spelling,Fashion,10719
+category spelling,phones & accessories,57
+category spelling,Phones and accessories,53
+category spelling,Groceries,49
+category spelling,fashion,44
+category spelling,PHONES AND ACCESSORIES,39
+currency,GHS,46779
+currency,GHp,542
+currency,GHp rows priced ~100x the GHS price,533
+unit_price unparseable,GHS 240.00,74
+unit_price unparseable,(blank),64
+unit_price unparseable,"1,240.00",56
+unit_price unparseable,null,51
+unit_price unparseable,N/A,47
+quantity,1-5,47053
+quantity,-1,100
+quantity,-2,93
+quantity,0,75
+product_id,in catalogue,46990
+product_id,blank,189
+product_id,not in catalogue,142
+session_id,present,47137
+session_id,blank,184
+customer_id,present,27441
+customer_id,blank (guest?),19880
+device,android,23858
+device,desktop,7868
+device,ios,7840
+device,mobile_web,7755
+city,Accra,9490
+city,Cape Coast,4868
+city,Ho,4866
+city,Kumasi,4796
+city,Lagos,4747
+city,Tema,4694
+city,Sunyani,4631
+city,Tamale,4561
+city,Takoradi,4558
+city,"Accra, Greater Accra",21
+city,"Tema, Greater Accra",18
+city,"Takoradi, Greater Accra",15
+city,"Lagos, Greater Accra",12
+city,"Cape Coast, Greater Accra",12
+city,"Ho, Greater Accra",9
+city,"Tamale, Greater Accra",9
+city,"Sunyani, Greater Accra",7
+city,"Kumasi, Greater Accra",7
+reconciliation,1 malformed: too few fields,116
+reconciliation,2 duplicate: exact copy of an earlier row,16041
+reconciliation,"3 duplicate id: same event_id, different content",152
+reconciliation,4 event_time blank or unparseable,88
+reconciliation,5 unit_price blank or not a number,198
+reconciliation,6 quantity zero or negative,172
+reconciliation,7 product_id blank or not in catalogue,213
+reconciliation,8 session_id blank,125
+reconciliation,9 usable (may still need normalising),30332
+reconciliation,TOTAL data rows,47437
+reconciliation,rows read from files,47437
+purchases,2 duplicate: exact copy of an earlier row | rows,455
+purchases,2 duplicate: exact copy of an earlier row | value as written,3628687.81
+purchases,"2 duplicate: exact copy of an earlier row | value as written, of which GHp (100x)",2765559.0
+purchases,"3 duplicate id: same event_id, different content | rows",1
+purchases,"3 duplicate id: same event_id, different content | value as written",2702.68
+purchases,4 event_time blank or unparseable | rows,2
+purchases,4 event_time blank or unparseable | value as written,3099.73
+purchases,5 unit_price blank or not a number | rows,7
+purchases,6 quantity zero or negative | rows,6
+purchases,6 quantity zero or negative | value as written,-20712.42
+purchases,7 product_id blank or not in catalogue | rows,5
+purchases,7 product_id blank or not in catalogue | value as written,5880.35
+purchases,8 session_id blank | rows,1
+purchases,8 session_id blank | value as written,5647.11
+purchases,9 usable (may still need normalising) | rows,860
+purchases,9 usable (may still need normalising) | value as written,5111210.11
+purchases,"9 usable (may still need normalising) | value as written, of which GHp (100x)",3261645.0
