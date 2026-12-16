@@ -2,7 +2,8 @@
 
 **Author:** Ekua Micah Abakah-Paintsil
 **Lab:** DE05 Module 5B
-**Tested:** 16 Dec 2026, on the machine in `resilience_tests.md`
+**Tested:** 16 Dec 2026, Intel Core i7-10510U laptop (4 cores / 8 threads, 31.7 GB RAM);
+Spark container limited to 2 CPUs / 4 GB
 **Decision record:** D-40 (and D-41, added after the first test attempt)
 
 ## The problem it fixes
