@@ -1,0 +1,62 @@
+F-16 partial-read test - 15 Dec 2026, laptop i7-10510U / 31.7 GB, Spark container 2 CPUs / 4 GB
+Test: tools/test_partial_file.py wrote half a file (new ids 't16-...'), waited 12 s for the
+job to read it, then finished it. jobs/check_files.py found and repaired it.
+
+== 1. create the half-written file
+PS> python tools\test_partial_file.py
+wrote first 20 of 41 lines to events_900001_20261215T151207.csv; waiting 12 s
+appended the rest. The file holds 40 events with ids starting 't16-'.
+
+== 2. events loaded after the job read the half file
+PS> docker compose exec db psql -U kloudkart -d kloudkart -c "SELECT count(*) FROM raw_events WHERE event_id LIKE 't16-%';"
+ count
+-------
+    17
+(1 row)
+
+== 3. check finds the partial read
+PS> docker compose exec spark python3 /opt/kloudkart/jobs/check_files.py
+checked 271 loaded files in /opt/kloudkart/landing (stream events_v1)
+  PARTIAL READ  events_900001_20261215T151207.csv: read at 2190 bytes, now 4552 bytes
+run again with --repair to re-deliver the files listed as PARTIAL READ
+
+== 4. repair
+PS> docker compose exec spark python3 /opt/kloudkart/jobs/check_files.py --repair
+checked 271 loaded files in /opt/kloudkart/landing (stream events_v1)
+  PARTIAL READ  events_900001_20261215T151207.csv: read at 2190 bytes, now 4552 bytes
+  REDELIVERED   events_900001_20261215T151207.csv -> events_900001_repair_20261215T151224.csv
+
+== (interruption, not part of the test design)
+A job left running in the background from the alert demo was still active,
+so the job started for this test failed at 15:12:35 with "Multiple streaming
+jobs detected" (Spark refuses two jobs on one checkpoint). The leftover job
+had loaded the half file. Fix: `docker compose restart spark` (stops every
+process in the container), then one job started. Nothing was lost or
+double-counted; see runbook section 9.
+
+== 5. events loaded after the repair copy was read
+PS> docker compose exec db psql -U kloudkart -d kloudkart -c "SELECT count(*) FROM raw_events WHERE event_id LIKE 't16-%';"
+ count
+-------
+    38
+(1 row)
+
+== 6. where each file's rows went
+PS> docker compose exec db psql -U kloudkart -d kloudkart -c "SELECT source_file, file_size, rows_total, rows_loaded, rows_quarantined, rows_duplicate FROM ingest_files WHERE source_file LIKE 'events_900001%';"
+               source_file                | file_size | rows_total | rows_loaded | rows_quarantined | rows_duplicate
+------------------------------------------+-----------+------------+-------------+------------------+----------------
+ events_900001_20261215T151207.csv        |      2190 |         19 |          17 |                2 |              0
+ events_900001_repair_20261215T151224.csv |      4552 |         40 |          21 |                0 |             19
+(2 rows)
+
+== 7. check after the repair
+PS> docker compose exec spark python3 /opt/kloudkart/jobs/check_files.py
+checked 272 loaded files in /opt/kloudkart/landing (stream events_v1)
+  REPAIRED      events_900001_20261215T151207.csv: was read partly; its repair copy has been loaded
+  no file is waiting for repair
+
+== Reconciliation
+The file holds 40 events.
+  half read:    19 rows -> 17 loaded + 2 quarantined
+  repair copy:  40 rows -> 21 loaded (the rows the half read missed) + 19 duplicate (= 17 + 2 above)
+  total:        38 loaded + 2 quarantined = 40. Every event handled exactly once.
