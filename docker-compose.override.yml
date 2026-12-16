@@ -1,0 +1,51 @@
+# docker-compose.override.yml - the improvement: the pipeline restarts itself.
+#
+# Docker Compose reads this file automatically next to docker-compose.yml
+# (which stays exactly as the lab provided it). It adds two services, only
+# when the "auto" profile is asked for:
+#
+#   pipeline - the streaming job (jobs/stream_events.py)
+#   watcher  - the freshness alert (jobs/freshness_alert.py)
+#
+# Both use "restart: unless-stopped": if the program dies for any reason, Docker
+# starts it again within seconds, and again after Docker itself restarts
+# (e.g. the laptop reboots), until someone stops it on purpose.
+#
+#   docker compose --profile alerts --profile auto up -d     start everything
+#   docker compose logs -f pipeline                           watch the job
+#   docker compose --profile auto stop pipeline watcher       stop on purpose
+#
+# Without --profile auto nothing here starts, so the manual way of running
+# (docker compose exec spark spark-submit ...) still works. Don't use both at
+# once: Spark refuses two jobs on one checkpoint (runbook section 9).
+
+services:
+  pipeline:
+    # Same image, settings, folders and 2 CPU / 4 GB limit as the spark service.
+    extends:
+      file: docker-compose.yml
+      service: spark
+    profiles: ["auto"]
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["spark-submit", "/opt/kloudkart/jobs/stream_events.py"]
+    restart: unless-stopped
+    # The spark service already publishes 4040, so this job's Spark page is on 4041.
+    ports: !override
+      - "4041:4040"
+
+  watcher:
+    extends:
+      file: docker-compose.yml
+      service: spark
+    profiles: ["auto"]
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python3", "/opt/kloudkart/jobs/freshness_alert.py"]
+    restart: unless-stopped
+    # A small Python loop: it needs a fraction of a CPU and little memory.
+    cpus: 0.25
+    mem_limit: 256m
+    ports: !reset []
