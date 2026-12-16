@@ -1,0 +1,71 @@
+﻿{
+    "total":  2,
+    "unread":  2,
+    "count":  2,
+    "messages_count":  2,
+    "messages_unread":  2,
+    "start":  0,
+    "tags":  [
+
+             ],
+    "messages":  [
+                     {
+                         "ID":  "5WwhChXUtqesZ0vSQeiisf",
+                         "MessageID":  "6zOSZOD90m2exO4uS4yFVU@mailpit",
+                         "Read":  false,
+                         "From":  {
+                                      "Name":  "",
+                                      "Address":  "pipeline@kloudkart.local"
+                                  },
+                         "To":  [
+                                    {
+                                        "Name":  "",
+                                        "Address":  "oncall@kloudkart.local"
+                                    }
+                                ],
+                         "Cc":  null,
+                         "Bcc":  null,
+                         "ReplyTo":  [
+
+                                     ],
+                         "Subject":  "[Kloud Kart] RECOVERED: numbers fresh again (6 s)",
+                         "Created":  "2026-12-15T14:15:09.816Z",
+                         "Username":  "",
+                         "Tags":  [
+
+                                  ],
+                         "Size":  564,
+                         "Attachments":  0,
+                         "Snippet":  "Stale for 2.4 min; worst lag 144 s."
+                     },
+                     {
+                         "ID":  "20TnWL4x4fmdvuSa3sEqyc",
+                         "MessageID":  "7biS50Kjr5TuGlMFE5O9G2@mailpit",
+                         "Read":  false,
+                         "From":  {
+                                      "Name":  "",
+                                      "Address":  "pipeline@kloudkart.local"
+                                  },
+                         "To":  [
+                                    {
+                                        "Name":  "",
+                                        "Address":  "oncall@kloudkart.local"
+                                    }
+                                ],
+                         "Cc":  null,
+                         "Bcc":  null,
+                         "ReplyTo":  [
+
+                                     ],
+                         "Subject":  "[Kloud Kart] Numbers are STALE: 38 s behind (limit 30 s)",
+                         "Created":  "2026-12-15T14:12:45.72Z",
+                         "Username":  "",
+                         "Tags":  [
+
+                                  ],
+                         "Size":  1114,
+                         "Attachments":  0,
+                         "Snippet":  "Shopper data is 38 s behind; the limit is 30 s. Cause seen: 13 files waiting to load. First response (docs/runbook.md, section 5): 1. Is the streaming job running? Look at its terminal. If it has stop..."
+                     }
+                 ]
+}

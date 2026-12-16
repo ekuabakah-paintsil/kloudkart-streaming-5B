@@ -1,0 +1,23 @@
+14:10:41 watching /opt/kloudkart/landing for stream events_v1: threshold 30 s, check every 10 s, email to oncall@kloudkart.local
+14:11:02 check: lag 7 s, 3 files waiting to load, fresh
+14:12:04 check: lag 7 s, 2 files waiting to load, fresh
+14:12:45 EMAIL sent: [Kloud Kart] Numbers are STALE: 38 s behind (limit 30 s)
+14:12:45 STALE: incident opened (38 s, 13 files waiting to load)
+14:13:06 check: lag 58 s, 20 files waiting to load, INCIDENT OPEN
+14:14:08 check: lag 120 s, 40 files waiting to load, INCIDENT OPEN
+14:15:09 EMAIL sent: [Kloud Kart] RECOVERED: numbers fresh again (6 s)
+14:15:09 RECOVERED: incident 1 closed (6 s)
+14:15:09 check: lag 6 s, 2 files waiting to load, fresh
+14:16:01 check: lag 7 s, 2 files waiting to load, fresh
+14:17:03 check: lag 7 s, 0 files waiting to load, fresh
+14:18:05 check: lag 0 s, 0 files waiting to load, fresh
+14:35:07 check: lag 0 s, 0 files waiting to load, fresh
+^CTraceback (most recent call last):
+  File "/opt/kloudkart/jobs/freshness_alert.py", line 202, in <module>
+    main()
+  File "/opt/kloudkart/jobs/freshness_alert.py", line 198, in main
+    time.sleep(CHECK_EVERY)
+KeyboardInterrupt
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
