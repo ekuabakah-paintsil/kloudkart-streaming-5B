@@ -1,0 +1,13 @@
+# Secrets: the real password lives only in .env, never in Git
+.env
+
+# Runtime data: the feed and Spark's checkpoints are rebuilt by running the stack
+landing/
+landing_*/
+holding/
+checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
