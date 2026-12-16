@@ -1,0 +1,19 @@
+﻿== K1. the topic stream, before and after the replay started (replay row: 0 loaded expected)
+   phase   | batches | rows_total | loaded | quarantined | duplicate 
+-----------+---------+------------+--------+-------------+-----------
+ live feed |      37 |       5008 |   4849 |         130 |        29
+ replay    |      10 |       7983 |      0 |           0 |      7983
+(2 rows)
+
+== K2. messages read by the job (compare with the sum of the topic high watermarks)
+ messages_read 
+---------------
+         12991
+(1 row)
+
+== K3. both streams together: every row adds up, scoreboards exact
+ raw_matches | adds_up | staging_empty 
+-------------+---------+---------------
+ t           | t       | t
+(1 row)
+
