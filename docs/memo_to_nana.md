@@ -6,65 +6,73 @@
 
 ## The short answer
 
-The live scoreboard is built and working. Shopper activity is on the
-scoreboard **about 4 seconds** after it lands (typical), and always within
-the **30 seconds** you asked for in every test run. Last month's problem,
-the same activity counted twice when files were re-sent, **can't happen
-again**: in testing, 3,904 re-sent events were all recognised and counted
-zero times.
+The live scoreboard is built and working. Shopper activity shows up on it
+**about 4 seconds** after it arrives (typical), and within the **30 seconds**
+you asked for in normal running.
+
+**Can a re-upload like last month's double-count anything? No.** Every
+shopper event carries its own unique number, and the system stores each
+number once. The scoreboard is counted only from events stored for the first
+time, so it can't double-count either. In testing, 3,904 re-sent events were
+all recognised and counted zero times, and the same held when the whole
+history was read again (20,633 events, none stored twice).
 
 ## What you asked for, and what we found
 
 | You asked | Result |
 |---|---|
-| Numbers fresh within 30 s | Typically 4 s; slowest 25.8 s, in the moment just after a restart. |
-| A day's purchases match Finance, nothing counted twice | Each event is stored once, whatever arrives again, and the scoreboard counts only newly stored events, so it can't double-count either. The daily figure (each purchase once, in cedis, on the day it happened) is ready to check against Finance's number. |
+| Numbers fresh within 30 s | Typically 4 s. Only after a deliberate stop or a crash did a few files take longer (up to 95 s when restarted by hand). |
+| A day's purchases match Finance, nothing counted twice | Each purchase is counted once, in cedis, on the day it happened. The daily figure is ready to check against Finance's number. |
 | Survive files out of order, late or re-sent, without calling anyone | Proven on real runs. Late events (up to 30 hours in this feed) count in the minute they happened. |
-| Know when the numbers go stale | An email goes to the on-call address within about 40 seconds, with a reminder every 15 minutes, and an all-clear. |
-| Proof, not assurances | Every claim has a run and an evidence file behind it (`resilience_tests.md`). |
+| A live scoreboard per category, roughly every minute | Updates every few seconds, by minute and category, and also in 5-minute windows by city. Your analyst queries it directly. |
+| Hear about stale numbers from the system | An email reaches the on-call address within about 40 seconds, then one reminder every 15 minutes, then an all-clear. |
+| Proof, not assurances | Every claim above comes from a real, recorded run. |
 
 **About the data itself:** about 3% of rows arrive broken (blank prices,
 unknown products, cut-off lines). They are set aside with a reason, never
-silently dropped, and every row is accounted for. Prices sent in pesewas
-are converted to cedis. The full list is in `data_findings.md`.
+silently dropped, and every row is accounted for. Prices sent in pesewas are
+converted to cedis.
 
 ## Is this the right size for Kloud Kart?
 
-**Yes, and it shouldn't grow.** On this laptop it kept up with **1,000
-events a second**, more than six times the flash-sale peak of about 160 a
-second. The heavy-duty tool behind it (Spark) is more than today's volume
-needs, and a simpler tool would very likely do. But it is built, proven,
-and costs nothing more to keep, so we recommend **keeping it as it is** and
-reviewing at about 500 events a second. **If traffic triples** (about 480 a second at peak), it still keeps up, with room to spare. Anything that protects your numbers
-lives in the database, so swapping the tool later wouldn't put them at risk.
+**Yes, and it shouldn't grow.** On one ordinary laptop, with the system given
+2 processors and 4 GB of memory, it kept up with **1,000 events a second**:
+more than six times the flash-sale peak of about 160 a second. **If traffic
+triples** (about 480 a second at peak), it still keeps up with room to spare.
+The processing engine is more than today's volume needs, and a simpler design
+would very likely do, but it is built, proven and costs nothing more to keep.
+We recommend keeping it as it is and reviewing at about 500 events a second.
 
-One condition: the machine running it must have **power saving and sleep
-turned off**. In Windows' power-saving mode the same laptop managed only a
-third as much, and a sleeping laptop sends no alerts.
+One condition: the computer running it must have **power saving and sleep
+turned off**. In power-saving mode the same laptop managed only a third as
+much, and a sleeping computer sends no alerts.
+
+**Would a message queue be better?** Not yet. We tested it: a small change,
+and still no double counting. Worth switching only near 500 events a second
+or when a second system needs the feed. We will review it by June 2027.
 
 ## One improvement, already made
 
-The job now **restarts itself** if it stops. In a test, we killed it and
-walked away: it was back in **22 seconds**, nothing was lost or doubled,
-and no one needed to be called. If it ever can't restart, the alert still
-emails a person.
+The system now **restarts itself** if it stops. We stopped it on purpose and
+walked away: it was back in **22 seconds**, nothing was lost or doubled, and
+no one needed to be called. If it ever can't restart, the alert still emails
+a person.
 
 ## One request for the website team
 
-The website's own simulator copies about 2 files in every 100 into place
-instead of placing them in one step, so a file can be read while it is still
-being written. We tested this: the daily check finds such a file and one
-command repairs it, so no data is lost. But it should be fixed at the source: **write each file under a temporary name,
-then rename it when it's complete.** It is a small change for them.
+About 2 files in every 100 can be read while the website is still writing
+them. A daily check finds and repairs these, so no data is lost, but the fix
+belongs at the source: **write each file under a temporary name, then rename
+it when it's complete.**
 
-## Would a queue be better?
+## What we couldn't verify
 
-Not yet. We tested the same system reading a message queue instead of a
-folder: it took a small code change and stayed duplicate-safe. It is worth
-switching only when traffic nears 500 a second or a second system needs the
-feed. We'll review it by June 2027.
-
-## What a person still does
-
-A two-minute daily check (in the runbook), and acting on an alert email in
-the rare case the job can't restart itself.
+- **Finance's actual figure.** We had no Finance numbers to compare with, so
+  the daily total is ready to reconcile but hasn't been matched yet.
+- **Real production traffic and hardware.** All tests used the web team's
+  simulated feed on one laptop; the production machine should be measured
+  the same way before the fashion sale.
+- **How often half-written files happen in production.** We know the rate
+  only from the simulator.
+- **Email to a real mailbox.** Alerts went to a test inbox; the real
+  on-call address needs one setting and a test.
