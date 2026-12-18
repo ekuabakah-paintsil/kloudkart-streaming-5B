@@ -7,7 +7,7 @@ files as they land, cleans them, and writes them duplicate-safe into
 PostgreSQL. It feeds a live scoreboard (5-minute windows by category and
 city) and a freshness alert that emails on-call when the numbers go stale.
 
-**Start here:** `docs/memo_to_nana.md` (one page, for the client), then
+**Start here:** `docs/client_memo.md` (one page, for the client), then
 `docs/runbook.md` (how to run it).
 
 ## Results in brief
@@ -18,9 +18,9 @@ city) and a freshness alert that emails on-call when the numbers go stale.
 | Re-sent files counted twice? | Never: 3,904 re-sent events, 0 counted | `docs/resilience_tests.md` |
 | Survives a hiccuping feed? | 13 tests (incl. both drills) on real runs, every row accounted for | `docs/resilience_tests.md` |
 | Stale numbers noticed? | Email within about 40 s, one per incident | `docs/freshness_alert.md` |
-| Is Spark justified? | Not by the load (fresh to 1,000 events/s vs a 160/s peak); kept, not grown | `docs/adr/ADR-004-is-spark-justified.md` |
+| Is Spark justified? | Not by the load (fresh to 1,000 events/s vs a 160/s peak); kept, not grown | `decisions/ADR-004-is-spark-justified-at-this-volume.md` |
 | Improvement | Restarts itself: back 22 s after a kill | `docs/improvement.md` |
-| Stretch: folder to queue | Same job on a Kafka topic, still duplicate-safe; swap later, not now | `docs/adr/ADR-005-folder-to-queue.md` |
+| Stretch: folder to queue | Same job on a Kafka topic, still duplicate-safe; swap later, not now | `decisions/ADR-005-keep-folder-review-queue-2027.md` |
 
 ## Layout
 
@@ -34,7 +34,8 @@ city) and a freshness alert that emails on-call when the numbers go stale.
 | `jobs/simulate_crash.py` | Kills the job on purpose, for the crash tests |
 | `sql/` | Tables, scoreboards and `load_batch()`; run in number order |
 | `tools/` | Profiler, database checks, the test scripts, the load test, evidence grouping |
-| `docs/` | Findings, decisions log, ADRs, latency report, alert, resilience tests, improvement, post-mortem, runbook, memo |
+| `decisions/` | The five ADRs (ADR-001 to ADR-005) |
+| `docs/` | Data findings, decisions log, latency report, alert, resilience tests, improvement, post-mortem, runbook, client memo |
 | `docs/evidence/` | Output of every run, one folder per test (see its README) |
 
 ## Setup (Windows, PowerShell)

@@ -4,7 +4,7 @@
 **Lab:** DE05 Module 5B, deliverable 5
 **Code:** `jobs/freshness_alert.py`, `sql/04_freshness_incidents.sql`
 **Decisions:** D-28 to D-31 in `decisions-and-assumptions.md`; operating guide in `runbook.md`, sections 5 and 12
-**Evidence:** `docs/evidence/alert_demo_log.txt` (the watcher's log), `mailpit_messages.json`
+**Evidence:** `docs/evidence/03_alert/alert_demo_log.txt` (the watcher's log), `mailpit_messages.json`
 (Mailpit's own record of the emails received), `freshness_incidents.csv` (the incident record),
 `check_db_alert_demo.txt` (the reconciliation after the outage)
 
@@ -60,7 +60,7 @@ as all other figures: i7-10510U, 31.7 GB; Spark container 2 CPUs / 4 GB.
   climbed from 38 s to 144 s without a single extra email.
 - **Nothing was lost:** the waiting files loaded as soon as the job
   restarted. The reconciliation after the run (`tools/check_db.sql` →
-  `docs/evidence/check_db_alert_demo.txt`) shows every row accounted for and
+  `docs/evidence/03_alert/check_db_alert_demo.txt`) shows every row accounted for and
   the scoreboard equal to a fresh recount. The numbers were late, not wrong.
 
 ## Why these settings (defended)
