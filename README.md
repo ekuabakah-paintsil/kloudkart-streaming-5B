@@ -14,7 +14,7 @@ city) and a freshness alert that emails on-call when the numbers go stale.
 
 | Question | Answer | Where |
 |---|---|---|
-| Fresh within 30 s? | Median 4.2 s, slowest 15.7 s (cold start) | `docs/latency_report.md` |
+| Fresh within 30 s? | Median 4.2 s, slowest 15.7 s in run 1; under 30 s in every normal run. Only planned stops and crashes went over (up to 94.9 s when restarted by hand) | `docs/latency_report.md`, `docs/resilience_tests.md` |
 | Re-sent files counted twice? | Never: 3,904 re-sent events, 0 counted | `docs/resilience_tests.md` |
 | Survives a hiccuping feed? | 13 tests (incl. both drills) on real runs, every row accounted for | `docs/resilience_tests.md` |
 | Stale numbers noticed? | Email within about 40 s, one per incident | `docs/freshness_alert.md` |
