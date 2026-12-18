@@ -1,12 +1,11 @@
-# The Improvement: The Pipeline Restarts Itself
+# Improvement beyond the brief: The Pipeline Restarts Itself
 
 **Author:** Ekua Micah Abakah-Paintsil
-**Lab:** DE05 Module 5B
 **Tested:** 16 Dec 2026, Intel Core i7-10510U laptop (4 cores / 8 threads, 31.7 GB RAM);
 Spark container limited to 2 CPUs / 4 GB
 **Decision record:** D-40 (and D-41, added after the first test attempt)
 
-## The problem it fixes
+## The problem it solves
 
 Nana wants a system that copes with problems **"without her calling anyone"**.
 This week the most common problem was not bad data. It was **the job
@@ -18,17 +17,16 @@ Restarting is always safe, because every batch is all-or-nothing and the
 database refuses to store an event twice (ADR-001, ADR-002). So a machine
 can do it instead of a person.
 
-## What changed
+## What I built
 
 `docker-compose.override.yml` runs the job and the freshness watcher as
 Docker services with the setting `restart: unless-stopped`. If either one
 dies, Docker starts it again within seconds, and again after the computer
 or Docker restarts. Nobody has to be watching. The lab's own
 `docker-compose.yml` is unchanged, and the old manual way still works.
-
 How to run it: runbook section 13.
 
-## The test: kill the job and walk away
+### The test: kill the job and walk away
 
 1. Reset to a clean start (runbook section 10), then started everything in
    automatic-restart mode with the feed running.
@@ -36,7 +34,7 @@ How to run it: runbook section 13.
    batch 14), as a real crash would.
 3. Touched nothing. Let it run to the end of the feed, then checked.
 
-## Result: passed
+### Result: passed
 
 | Question | Answer | Evidence |
 |---|---|---|
@@ -46,21 +44,13 @@ How to run it: runbook section 13.
 | Were the numbers still fresh? | Yes. Every file was queryable within 30 s: median **4.1 s**, 95% within **16.9 s**, slowest **25.8 s** (the files caught in the restart). | `improvement_check_db.txt` |
 | Did anyone get paged? | **No**, correctly. The watcher stayed "fresh" throughout (lag peaked at 12 s): the job recovered faster than the 30 s limit, so there was nothing to tell anyone. | `improvement_watcher_log.txt` |
 
-**Before:** the job crashes → the scoreboard freezes → the alert fires after
-30 s → someone has to notice the email and restart it by hand.
+### What it can't fix (found by the first attempt)
 
-**After:** the job crashes → it is back in about 20 seconds → nobody notices,
-and no email is needed.
-
-## What it can't fix (found by the first attempt)
-
-The first run of this test (08:57–09:05) went wrong, for a reason that
-had nothing to do with the improvement: a job left over from the load test was
+The first run of this test (08:57–09:05) went wrong, for a reason that had
+nothing to do with the improvement: a job left over from the load test was
 still running when the test environment was reset, and the reset deleted the
-checkpoint while that job was writing to it. The checkpoint was left damaged,
-so the job failed on **every one of 14 automatic restarts**.
-
-That showed the honest limit of this improvement:
+checkpoint while that job was writing to it. The job then failed on **every
+one of 14 automatic restarts**. That showed the honest limit:
 
 - **It fixes a job that stops.** It can't fix a job that can't start. A
   damaged checkpoint, a wrong password or a database that is down all need a
@@ -69,13 +59,27 @@ That showed the honest limit of this improvement:
   crash, and the data stayed correct (`adds_up` true for the 26 files
   loaded; the other 54 waited). The fix is in the runbook (section 8.1).
 
-The full account, and the changes it led to, are in `docs/postmortem.md`. The
-main one is that a second copy of the job now refuses to start (D-41), so
-the cause can't happen again.
+The full account is in `docs/postmortem.md`. Its main action is that a second
+copy of the job now refuses to start (D-41), so the cause can't happen again.
 
-## Cost
+## What it is worth to Nana
 
-No new software, no new server. Two extra services in a file Docker already
-reads; the watcher is limited to a quarter of a CPU and 256 MB of memory.
-One thing to set on the machine: Docker Desktop should start when the user
-signs in, and Windows sleep should be off while it runs (runbook section 9).
+**Before:** the job crashes → the scoreboard freezes → the alert fires after
+30 s → someone has to notice the email and restart it by hand. During a
+two-hour flash sale, a crash at lunchtime could freeze the numbers for as
+long as it takes someone to read an email.
+
+**After:** the job crashes → it is back in about 20 seconds → nobody notices,
+and no email is needed. That is the difference between "copes without me
+calling anyone" being a hope and being true for the most common failure seen
+this week. And because the alert still fires when a restart can't fix the
+problem, she never loses the warning she asked for.
+
+## What it cost
+
+- **Build time:** one Docker Compose file (51 lines) and one test run.
+- **Running cost:** no new software and no new server. Two extra services in a
+  file Docker already reads; the watcher is limited to a quarter of a CPU
+  and 256 MB of memory.
+- **One machine setting:** Docker Desktop must start when the user signs in,
+  and Windows sleep must be off while it runs (runbook section 9).
