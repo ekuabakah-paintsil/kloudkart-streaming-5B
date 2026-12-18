@@ -47,7 +47,8 @@ from pathlib import Path
 
 # ---------------------------------------------------------------- settings
 LANDING, ARCHIVE = Path("landing"), Path("landing_archive")
-EVIDENCE = Path("docs/evidence")
+EVIDENCE = Path("docs/evidence/05_load_test")     # grouped evidence folder (docs/evidence/README.md)
+STREAM = "events_v1"                           # the stream the load test measures (the default job)
 
 # How every query reaches the database: psql inside the db container.
 # -T: no terminal needed; -A -t: bare values, no headers or borders;
@@ -114,7 +115,7 @@ def run_step(rate, minutes, tag=""):
                                 "--out", str(LANDING), "--rate", str(rate),
                                 "--minutes", str(minutes)], stdout=fh, stderr=subprocess.STDOUT)
         # Sample the Spark container's CPU and memory halfway through the step.
-        time.sleep(minutes * 30)
+        time.sleep(minutes * 60 / 2)
         cpu, mem = spark_usage()
         gen.wait()
     t1 = time.time()
@@ -129,7 +130,7 @@ def run_step(rate, minutes, tag=""):
     names = {f.name for f in step_files(t0, t1)}
     # The SQL condition that picks out this step's files in ingest_files:
     # landed between the step's start and end (to_timestamp turns seconds into a time).
-    window = (f"stream_name = 'events_v1' AND landed_at BETWEEN to_timestamp({t0 - 1}) "
+    window = (f"stream_name = '{STREAM}' AND landed_at BETWEEN to_timestamp({t0 - 1}) "
               f"AND to_timestamp({t1 + 1})")
     while True:
         loaded = int(sql(f"SELECT count(*) FROM ingest_files WHERE {window}")[0])
