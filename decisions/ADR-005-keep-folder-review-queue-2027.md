@@ -1,6 +1,6 @@
 # ADR-005: Keep the folder feed for now; the same job can switch to a queue with a small change (review by 2027-06-30)
 
-- **Status:** Accepted (stretch, tested)
+- **Status:** Accepted
 - **Date:** 2026-12-16
 - **Decision owner:** Ekua Micah Abakah-Paintsil
 
