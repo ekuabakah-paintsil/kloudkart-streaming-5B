@@ -1,6 +1,9 @@
 -- 02_scoreboard.sql - the live scoreboard and Finance's daily purchase figure.
 --
--- Safe to run again (IF NOT EXISTS / CREATE OR REPLACE).
+-- Safe to run again (IF NOT EXISTS / CREATE OR REPLACE / DROP ... IF EXISTS).
+-- Note: running this file again points scoreboard_last_hour back at this
+-- per-minute scoreboard; 06_switch_readers.sql points it at scoreboard_v2.
+-- The README's setup loop runs both, in order, so it always ends on v2.
 
 -- ---------------------------------------------------------------- scoreboard
 -- Views, cart adds and purchases per minute (by event time) and per category.
@@ -20,7 +23,10 @@ CREATE TABLE IF NOT EXISTS scoreboard (
 -- ---------------------------------------------------------------- what Nana reads
 -- The scoreboard for the last hour, newest minute first, with the
 -- cart-to-purchase rate: the signal that was missed in last month's sale.
-CREATE OR REPLACE VIEW scoreboard_last_hour AS
+-- Dropped and created (not CREATE OR REPLACE) because 06 gives the view
+-- different columns, which CREATE OR REPLACE can't undo.
+DROP VIEW IF EXISTS scoreboard_last_hour;
+CREATE VIEW scoreboard_last_hour AS
 SELECT minute,
        category,
        views,

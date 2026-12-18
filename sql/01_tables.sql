@@ -9,6 +9,7 @@
 --     raw_events   - every valid event, exactly once (event_id is the key)
 --     quarantine   - every rejected row, with its reason and original text
 --     scoreboard   - per-minute, per-category counts (02_scoreboard.sql)
+--     scoreboard_v2 - 5-minute, per-category, per-city counts (05_scoreboard_v2.sql)
 --   and records what happened in ingest_files and batch_log.
 --
 -- Times are stored as timestamptz in UTC. Ghana is UTC+0, so UTC is also local time.

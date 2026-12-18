@@ -18,7 +18,9 @@
 -- reach raw_events but not scoreboard_v2. With the job stopped there is no
 -- such batch. Files keep landing and simply wait.
 --
--- Safe to run again: the rebuild empties the table first.
+-- Safe to run again: the rebuild empties the table first. The rebuild is one
+-- DO block, so it is a single transaction even when this file is run on its
+-- own (the README's setup loop), and part of the larger one under psql -1.
 
 -- ---------------------------------------------------------------- the new table
 -- One row per 5-minute window, category and city. The old scoreboard
@@ -35,23 +37,28 @@ CREATE TABLE IF NOT EXISTS scoreboard_v2 (
 );
 
 -- ---------------------------------------------------------------- the rebuild
--- Belt and braces: block any write to raw_events until this transaction ends,
--- so the history below and the live counting after it can't overlap or leave a gap.
--- (SHARE mode still lets everyone READ raw_events meanwhile.)
-LOCK TABLE raw_events IN SHARE MODE;
+-- One DO block = one transaction, so the lock below always has a transaction to live in.
+DO $$
+BEGIN
+    -- Belt and braces: block any write to raw_events until this transaction ends,
+    -- so the history below and the live counting after it can't overlap or leave a gap.
+    -- (SHARE mode still lets everyone READ raw_events meanwhile.)
+    LOCK TABLE raw_events IN SHARE MODE;
 
--- Start from empty, so running this file twice can't double the history.
-TRUNCATE scoreboard_v2;
+    -- Start from empty, so running this file twice can't double the history.
+    TRUNCATE scoreboard_v2;
 
--- Count every event already stored, once, in the new shape.
--- date_bin cuts time into 5-minute windows starting on the hour (00, 05, 10, ...).
-INSERT INTO scoreboard_v2 (window_start, category, city, views, cart_adds, purchases, updated_at)
-SELECT date_bin('5 minutes', event_time, timestamptz '2000-01-01 00:00+00'),
-       category,
-       coalesce(nullif(city, ''), 'Unknown'),             -- blank city -> 'Unknown', never NULL
-       count(*) FILTER (WHERE event_type = 'view'),
-       count(*) FILTER (WHERE event_type = 'add_to_cart'),
-       count(*) FILTER (WHERE event_type = 'purchase'),
-       clock_timestamp()
-FROM raw_events
-GROUP BY 1, 2, 3;
+    -- Count every event already stored, once, in the new shape.
+    -- date_bin cuts time into 5-minute windows starting on the hour (00, 05, 10, ...).
+    INSERT INTO scoreboard_v2 (window_start, category, city, views, cart_adds, purchases, updated_at)
+    SELECT date_bin('5 minutes', event_time, timestamptz '2000-01-01 00:00+00'),
+           category,
+           coalesce(nullif(city, ''), 'Unknown'),         -- blank city -> 'Unknown', never NULL
+           count(*) FILTER (WHERE event_type = 'view'),
+           count(*) FILTER (WHERE event_type = 'add_to_cart'),
+           count(*) FILTER (WHERE event_type = 'purchase'),
+           clock_timestamp()
+    FROM raw_events
+    GROUP BY 1, 2, 3;
+END
+$$;
