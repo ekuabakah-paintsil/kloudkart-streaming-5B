@@ -52,7 +52,7 @@ pushed a few files over (see Results).
   ```powershell
   docker compose exec spark spark-submit /opt/kloudkart/jobs/stream_events.py   # terminal 1
   python event_generator.py --cohort cohort_1 --out .\landing --minutes 5       # terminal 2
-  python event_generator.py --cohort cohort_1 --out .\landing --replay          # then the re-upload
+  python event_generator.py --replay .\landing --out .\landing                  # then the re-upload
   Get-Content tools\check_db.sql -Raw | docker compose exec -T db psql -U kloudkart -d kloudkart
   ```
   Check 5 of `check_db.sql` prints files, median, 95th percentile and worst.

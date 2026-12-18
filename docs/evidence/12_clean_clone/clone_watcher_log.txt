@@ -1,0 +1,8 @@
+﻿14:23:31 watching /opt/kloudkart/landing for stream events_v1: threshold 30 s, check every 10 s, email to oncall@kloudkart.local
+14:23:32 check: lag 0 s, 0 files waiting to load, fresh
+14:24:32 check: lag 1 s, 1 files waiting to load, fresh
+14:25:32 check: lag 4 s, 1 files waiting to load, fresh
+14:26:32 check: lag 6 s, 1 files waiting to load, fresh
+14:27:33 check: lag 6 s, 1 files waiting to load, fresh
+14:28:33 check: lag 6 s, 1 files waiting to load, fresh
+14:29:34 check: lag 6 s, 10 files waiting to load, fresh
