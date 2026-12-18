@@ -14,14 +14,15 @@ What it does, for each rate in turn (events per second):
     generator falls short of the asked rate (its own ceiling).
 
 How to run (on the laptop, with the job running in another terminal; reset first,
-runbook section 10). It refuses to start if the job isn't running:
+runbook section 10). It works from any folder, and refuses to start if the job isn't running:
     python tools\\load_test.py
     python tools\\load_test.py --rates 26 80 160 --minutes 2     (a shorter run)
     python tools\\load_test.py --rates 400 500 --tag r3           (a later run: new ids)
 
 Results (a later run adds rows; it never erases earlier ones):
-    docs\\evidence\\load_test_results.csv   one row per step, labelled with its run
-    docs\\evidence\\load_test_log.txt       everything printed, including the generator's output
+    docs\\evidence\\05_load_test\\load_test_results.csv   one row per step, labelled with its run
+    docs\\evidence\\05_load_test\\load_test_log.txt       everything printed, including the generator's output
+    (The committed runs were renamed per run afterwards: load_test_run1_results.csv ... run7.)
 
 Assumptions and decisions (decisions log D-35 to D-37):
     - Each step uses its own cohort name (cohort_1_load_<rate>), so every event
@@ -36,6 +37,7 @@ Assumptions and decisions (decisions log D-35 to D-37):
 """
 import argparse
 import csv
+import os
 import re
 import shutil
 import subprocess
@@ -46,6 +48,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 # ---------------------------------------------------------------- settings
+# Every path below is relative to the project folder, wherever this is started from.
+ROOT = Path(__file__).resolve().parent.parent
 LANDING, ARCHIVE = Path("landing"), Path("landing_archive")
 EVIDENCE = Path("docs/evidence/05_load_test")     # grouped evidence folder (docs/evidence/README.md)
 STREAM = "events_v1"                           # the stream the load test measures (the default job)
@@ -56,6 +60,8 @@ STREAM = "events_v1"                           # the stream the load test measur
 PSQL = ["docker", "compose", "exec", "-T", "db", "psql", "-U", "kloudkart", "-d", "kloudkart",
         "-At", "-F", ","]
 LIMIT_S = 30                                 # Nana's freshness bar
+GENERATOR_MIN_SHARE = 0.9                    # achieving under 90% of the asked rate = its ceiling
+SETTLE_S = 15                                # pause between steps, so the job is idle at each start
 DRAIN_TIMEOUT_S = 600                        # give up waiting for a backlog after 10 min
 
 log_file = None                              # opened in main(); say() writes to it
@@ -63,7 +69,7 @@ log_file = None                              # opened in main(); say() writes to
 
 def say(msg):
     """Print and keep a copy in the log file."""
-    line = f"{datetime.now():%H:%M:%S} {msg}"
+    line = f"{datetime.now(timezone.utc):%H:%M:%S} {msg}"   # UTC, like every other log
     print(line, flush=True)
     log_file.write(line + "\n")
     log_file.flush()
@@ -124,7 +130,10 @@ def run_step(rate, minutes, tag=""):
     log_file.write(out)
     # The generator's own measurement, from its last line: "achieved 400 events/s ..."
     # (commas removed, so "1,234" reads as 1234)
-    achieved = float(re.search(r"achieved ([\d,.]+) events/s", out).group(1).replace(",", ""))
+    found = re.search(r"achieved ([\d,.]+) events/s", out)
+    if not found:                                # the generator failed: say so, with its output
+        sys.exit(f"the generator did not report a rate; its output is in {EVIDENCE / 'load_test_log.txt'}")
+    achieved = float(found.group(1).replace(",", ""))
 
     # Wait until every file the step wrote has been loaded, or give up.
     names = {f.name for f in step_files(t0, t1)}
@@ -154,7 +163,7 @@ def run_step(rate, minutes, tag=""):
     drain = max(0.0, round(float(last_q) - t1, 1)) if last_q else None
     # Batches the job committed during the step and its catch-up, and the biggest one.
     batches, max_rows = sql(
-        f"SELECT count(*), coalesce(max(rows_total), 0) FROM batch_log WHERE stream_name = 'events_v1' "
+        f"SELECT count(*), coalesce(max(rows_total), 0) FROM batch_log WHERE stream_name = '{STREAM}' "
         f"AND committed_at BETWEEN to_timestamp({t0}) AND to_timestamp({float(last_q or t1) + 1})")
 
     # Did every file the step wrote get loaded?
@@ -171,7 +180,7 @@ def run_step(rate, minutes, tag=""):
     # The verdict rules (D-36). p95 is "" when no file loaded at all.
     broken = (not complete or p95 == "" or float(p95) > LIMIT_S
               or (drain is not None and drain > LIMIT_S))
-    ceiling = achieved < 0.9 * rate              # generator reached under 90% of the ask
+    ceiling = achieved < GENERATOR_MIN_SHARE * rate
     # One row of results; the keys become the CSV's column names.
     row = {"rate_asked": rate, "rate_achieved": achieved, "events": events,
            "files_written": len(names), "files_loaded": n_files,
@@ -185,6 +194,7 @@ def run_step(rate, minutes, tag=""):
 
 def main():
     global log_file                              # say() uses it from every function
+    os.chdir(ROOT)                               # so the relative paths and docker compose work from anywhere
     # Command-line options: which rates to step through (nargs="+" = one or
     # more numbers) and how long each step lasts.
     ap = argparse.ArgumentParser()
@@ -240,8 +250,8 @@ def main():
         if row["verdict"] != "fresh":
             say(f"stopping: {row['verdict']} at {rate:g} events/s")
             break
-        time.sleep(15)                       # let the job settle before the next step
-    say("load test finished: docs\\evidence\\load_test_results.csv")
+        time.sleep(SETTLE_S)
+    say(f"load test finished: {results}")
 
 
 if __name__ == "__main__":
