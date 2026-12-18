@@ -39,7 +39,10 @@ def job_pids():
     return pids
 
 
-def wait_for_write(timeout=180):
+WAIT_TIMEOUT_S = 180                               # give up if no batch starts writing in 3 minutes
+
+
+def wait_for_write(timeout=WAIT_TIMEOUT_S):
     """Wait until a batch is being staged, so the kill lands in the middle of a write."""
     deadline = time.time() + timeout
     with psycopg.connect(autocommit=True) as db:   # connection details from PG* variables
@@ -57,7 +60,7 @@ if __name__ == "__main__":
     if "--during-write" in sys.argv[1:]:
         print("waiting for a batch to start writing (needs files landing) ...", flush=True)
         if not wait_for_write():
-            sys.exit("no batch started writing within 3 minutes: is the feed running?")
+            sys.exit(f"no batch started writing within {WAIT_TIMEOUT_S} s: is the feed running?")
     for pid in pids:
         os.kill(pid, signal.SIGKILL)               # no warning, no clean-up: a crash
     print(f"{time.strftime('%H:%M:%S')} killed job process(es) {pids} with SIGKILL", flush=True)

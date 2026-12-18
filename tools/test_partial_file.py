@@ -10,7 +10,7 @@ What it does:
     4. Appends the SECOND HALF, the way a slow copy would finish.
     Afterwards the job has loaded only the first half: exactly the F-16 risk.
 
-How to run (on the laptop, with the job running):
+How to run (on the laptop, with the job running; works from any folder):
     python tools\\test_partial_file.py
 
 Then prove and repair it (see runbook section 7a):
@@ -20,12 +20,17 @@ Then prove and repair it (see runbook section 7a):
 Assumptions:
     - landing_diag holds the diagnosis run (data_findings.md).
     - The file number 900001 is far above anything the feed writes, so it can't collide.
+    - The feed's event ids start with "e-", so "t16-" makes every id new.
 """
 import time
 from pathlib import Path
 
-SOURCE = sorted(Path("landing_diag").glob("events_*.csv"))[10]   # any normal diagnosis file
-TARGET = Path("landing") / f"events_900001_{time.strftime('%Y%m%dT%H%M%S')}.csv"
+ROOT = Path(__file__).resolve().parent.parent          # the project folder
+DIAG_FILES = sorted((ROOT / "landing_diag").glob("events_*.csv"))
+if len(DIAG_FILES) <= 10:
+    raise SystemExit("landing_diag has no diagnosis run: run README step 1 first")
+SOURCE = DIAG_FILES[10]                    # the 11th file: any normal diagnosis file will do
+TARGET = ROOT / "landing" / f"events_900001_{time.strftime('%Y%m%dT%H%M%S')}.csv"
 WAIT_S = 12            # more than two 5-second triggers, so the job reads the half
 
 # New ids, so every row is a genuinely new event: e-18d8... becomes t16-18d8...

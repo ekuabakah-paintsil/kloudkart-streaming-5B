@@ -10,7 +10,8 @@ What it does:
     So older files keep arriving after newer ones, as in a hiccuping feed.
     One file per second, so the job sees them across many micro-batches.
 
-How to run (on the laptop, with the job running; reset first, runbook section 10):
+How to run (on the laptop, with the job running; reset first, runbook section 10).
+Works from any folder: paths are taken from the project folder.
     python event_generator.py --cohort cohort_1 --out .\\holding --minutes 2
     python tools\\test_out_of_order.py
 
@@ -25,9 +26,12 @@ import os
 import time
 from pathlib import Path
 
-HOLDING, LANDING = Path("holding"), Path("landing")
+ROOT = Path(__file__).resolve().parent.parent          # the project folder
+HOLDING, LANDING = ROOT / "holding", ROOT / "landing"
 
 files = sorted(HOLDING.glob("events_*.csv"))
+if not files:
+    raise SystemExit(f"no events_*.csv files in {HOLDING}: run the generator into it first")
 odd = [f for f in files if int(f.name.split("_")[1]) % 2 == 1]
 even = [f for f in files if int(f.name.split("_")[1]) % 2 == 0]
 order = odd + even[::-1]               # odd in order, then even newest-first
