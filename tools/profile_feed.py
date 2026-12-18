@@ -10,7 +10,7 @@ What it does:
 
 How to run (from the project folder):
     python tools\\profile_feed.py .\\landing_diag
-    python tools\\profile_feed.py .\\landing_diag docs\\evidence\\profile_landing_diag.csv
+    python tools\\profile_feed.py .\\landing_diag docs\\evidence\\01_diagnosis\\profile_landing_diag.csv
 
     The optional second argument also saves every count as a CSV table
     (section, value, rows), as evidence that opens in Excel.
@@ -44,9 +44,14 @@ HEADER = ["event_id", "event_time", "session_id", "customer_id", "product_id",
           "category", "event_type", "quantity", "unit_price", "currency",
           "device", "city"]
 
-# File names look like events_000042_20261215T112008.csv.
-# The two groups pull out the sequence number (000042) and the time it was written.
-NAME_RE = re.compile(r"events_(\d{6})_(\d{8}T\d{6})\.csv$")
+# File names look like events_000042_20261215T112008.csv, or
+# events_000042_repair_20261216T090501.csv for a copy re-delivered by
+# jobs/check_files.py (F-16). The two groups pull out the sequence number
+# (000042) and the time it was written.
+NAME_RE = re.compile(r"events_(\d{6})_(?:repair_)?(\d{8}T\d{6})\.csv$")
+
+# A product id is in the catalogue if it appears in at least this share of rows.
+CATALOGUE_MIN_SHARE = 0.005
 
 
 def parse_time(s):
@@ -155,7 +160,7 @@ def main(folder, csv_path=None):
     c["files"]["missing sequence numbers: " + (",".join(map(str, gaps)) or "none")] += 1
 
     # The catalogue: product ids common enough to be real products.
-    catalogue = {p for p, n in rows_per_product.items() if n >= 0.005 * len(rows)}
+    catalogue = {p for p, n in rows_per_product.items() if n >= CATALOGUE_MIN_SHARE * len(rows)}
 
     # Each product's usual price in cedis, so a pesewa price (100x) can be
     # recognised by comparing against it.
@@ -209,7 +214,8 @@ def main(folder, csv_path=None):
         # A GHp row is a pesewa price if it is ~100 times the product's usual cedi price.
         if cur == "GHp" and p and price_mode[pid]:
             usual = float(price_mode[pid].most_common(1)[0][0])
-            c["currency"]["  GHp rows priced ~100x the GHS price"] += abs(p / usual - 100) < 1
+            if abs(p / usual - 100) < 1:             # within 1% of exactly 100 times
+                c["currency"]["  GHp rows priced ~100x the GHS price"] += 1
 
         c["product_id"]["blank" if not pid else "in catalogue" if pid in catalogue
                         else "not in catalogue"] += 1
