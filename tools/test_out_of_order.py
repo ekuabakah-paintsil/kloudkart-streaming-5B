@@ -29,19 +29,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent          # the project folder
 HOLDING, LANDING = ROOT / "holding", ROOT / "landing"
 
-files = sorted(HOLDING.glob("events_*.csv"))
-if not files:
-    raise SystemExit(f"no events_*.csv files in {HOLDING}: run the generator into it first")
-odd = [f for f in files if int(f.name.split("_")[1]) % 2 == 1]
-even = [f for f in files if int(f.name.split("_")[1]) % 2 == 0]
-order = odd + even[::-1]               # odd in order, then even newest-first
 
-print(f"delivering {len(order)} files out of order: {len(odd)} odd in order, "
-      f"then {len(even)} even newest-first")
-for i, f in enumerate(order, 1):
-    os.utime(f)                        # "landed" = now, set BEFORE the file appears in landing
-    os.replace(f, LANDING / f.name)    # one-step move: never seen half-moved
-    if i <= 3 or i == len(odd) + 1 or i == len(order):
-        print(f"  {i:>3}. {f.name}")
-    time.sleep(1)
-print("done. Delivery order is recorded in ingest_files (queryable_at) for the checks.")
+def file_number(f):
+    """The feed's file number: events_000123_... -> 123."""
+    return int(f.name.split("_")[1])
+
+
+def main():
+    files = sorted(HOLDING.glob("events_*.csv"))
+    if not files:
+        raise SystemExit(f"no events_*.csv files in {HOLDING}: run the generator into it first")
+    odd = [f for f in files if file_number(f) % 2 == 1]
+    even = [f for f in files if file_number(f) % 2 == 0]
+    order = odd + even[::-1]               # odd in order, then even newest-first
+
+    print(f"delivering {len(order)} files out of order: {len(odd)} odd in order, "
+          f"then {len(even)} even newest-first")
+    for i, f in enumerate(order, 1):
+        os.utime(f)                        # "landed" = now, set BEFORE the file appears in landing
+        os.replace(f, LANDING / f.name)    # one-step move: never seen half-moved
+        if i <= 3 or i == len(odd) + 1 or i == len(order):
+            print(f"  {i:>3}. {f.name}")
+        time.sleep(1)
+    print("done. Delivery order is recorded in ingest_files (queryable_at) for the checks.")
+
+
+if __name__ == "__main__":
+    main()

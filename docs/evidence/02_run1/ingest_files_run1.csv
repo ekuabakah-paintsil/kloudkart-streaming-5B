@@ -1,4 +1,4 @@
-﻿stream_name,source_file,file_size,landed_at,batch_id,rows_total,rows_loaded,rows_quarantined,rows_duplicate,queryable_at
+stream_name,source_file,file_size,landed_at,batch_id,rows_total,rows_loaded,rows_quarantined,rows_duplicate,queryable_at
 events_v1,events_000002_20261215T131113.csv,12181,2026-12-15 13:11:13.286+00,0,106,103,3,0,2026-12-15 13:11:28.236843+00
 events_v1,events_000003_20261215T131116.csv,10592,2026-12-15 13:11:16.297+00,1,95,94,1,0,2026-12-15 13:11:31.978219+00
 events_v1,events_000004_20261215T131119.csv,6927,2026-12-15 13:11:19.315+00,1,62,60,2,0,2026-12-15 13:11:31.978593+00

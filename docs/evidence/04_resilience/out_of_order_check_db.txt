@@ -1,4 +1,4 @@
-﻿== 1. every row that landed, and where it went (must add up)
+== 1. every row that landed, and where it went (must add up)
  files | rows_total | loaded | quarantined | duplicate | adds_up 
 -------+------------+--------+-------------+-----------+---------
     40 |       3219 |   3108 |          89 |        22 | t

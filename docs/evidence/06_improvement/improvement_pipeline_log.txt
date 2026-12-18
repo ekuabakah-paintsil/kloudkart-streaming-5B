@@ -1,4 +1,4 @@
-﻿pipeline-1  | WARNING: Using incubator modules: jdk.incubator.vector
+pipeline-1  | WARNING: Using incubator modules: jdk.incubator.vector
 pipeline-1  | Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
 pipeline-1  | 26/12/16 08:57:08 INFO SparkContext: Running Spark version 4.1.3
 pipeline-1  | 26/12/16 08:57:08 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64

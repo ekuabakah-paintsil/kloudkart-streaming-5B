@@ -1,2 +1,2 @@
-﻿incident_id,stream_name,opened_at,cleared_at,worst_lag_s,emails_sent
+incident_id,stream_name,opened_at,cleared_at,worst_lag_s,emails_sent
 1,events_v1,2026-12-15 14:12:45.543972+00,2026-12-15 14:15:09.826401+00,144.4,2

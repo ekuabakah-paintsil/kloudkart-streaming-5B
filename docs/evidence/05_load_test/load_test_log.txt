@@ -1,7 +1,13 @@
+NOTE (added 18 Dec 2026, after the runs): this log is unchanged except that the absolute
+landing path printed by the generator is shown relative to the project folder (.\landing).
+Paths it mentions are as they were at the time: the results file it names,
+docs\evidence\load_test_results.csv, was later moved to docs\evidence\05_load_test\ and
+split into one file per run (load_test_run1_results.csv ... load_test_run7_results.csv).
+
 16:04:28 load test started 2026-12-15 16:04 UTC: rates [26, 50, 80, 160, 400, 1000, 2000, 4000, 8000], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
 16:04:28 --- step 26 events/s for 2 min (cohort cohort_1_load_26)
 cohort   : cohort_1_load_26
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~26 events/s
 Ctrl-C to stop.
 
@@ -13,7 +19,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 16:06:36     rate_asked=26, rate_achieved=26.0, events=3141, files_written=37, files_loaded=37, latency_median_s=5.2, latency_p95_s=15.8, latency_max_s=17.2, backlog_clear_s=2.4, batches=23, max_rows_per_batch=424, spark_cpu=1.98%, spark_mem=1.19GiB, verdict=fresh
 16:06:51 --- step 50 events/s for 2 min (cohort cohort_1_load_50)
 cohort   : cohort_1_load_50
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~50 events/s
 Ctrl-C to stop.
 
@@ -26,7 +32,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 16:09:00     rate_asked=50, rate_achieved=50.0, events=6061, files_written=72, files_loaded=72, latency_median_s=4.6, latency_p95_s=6.8, latency_max_s=7.4, backlog_clear_s=4.0, batches=25, max_rows_per_batch=309, spark_cpu=201.73%, spark_mem=1.237GiB, verdict=fresh
 16:09:15 --- step 80 events/s for 2 min (cohort cohort_1_load_80)
 cohort   : cohort_1_load_80
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~80 events/s
 Ctrl-C to stop.
 
@@ -40,7 +46,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 16:11:32     rate_asked=80, rate_achieved=80.0, events=9667, files_written=122, files_loaded=122, latency_median_s=5.7, latency_p95_s=11.5, latency_max_s=14.1, backlog_clear_s=8.6, batches=24, max_rows_per_batch=757, spark_cpu=21.22%, spark_mem=1.25GiB, verdict=fresh
 16:11:47 --- step 160 events/s for 2 min (cohort cohort_1_load_160)
 cohort   : cohort_1_load_160
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~160 events/s
 Ctrl-C to stop.
 
@@ -56,7 +62,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 16:14:01     rate_asked=160, rate_achieved=160.0, events=19211, files_written=231, files_loaded=231, latency_median_s=5.9, latency_p95_s=8.4, latency_max_s=9.3, backlog_clear_s=6.9, batches=25, max_rows_per_batch=882, spark_cpu=56.54%, spark_mem=1.264GiB, verdict=fresh
 16:14:16 --- step 400 events/s for 2 min (cohort cohort_1_load_400)
 cohort   : cohort_1_load_400
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~400 events/s
 Ctrl-C to stop.
 
@@ -83,7 +89,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 16:25:47 load test started 2026-12-15 16:25 UTC: rates [250.0, 320.0, 400.0], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
 16:25:47 --- step 250 events/s for 2 min (cohort cohort_1_load_250)
 cohort   : cohort_1_load_250
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~250 events/s
 Ctrl-C to stop.
 
@@ -102,7 +108,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 16:28:02     rate_asked=250.0, rate_achieved=250.0, events=30035, files_written=367, files_loaded=367, latency_median_s=13.4, latency_p95_s=19.2, latency_max_s=21.5, backlog_clear_s=10.5, batches=14, max_rows_per_batch=2855, spark_cpu=128.83%, spark_mem=1.274GiB, verdict=fresh
 16:28:17 --- step 320 events/s for 2 min (cohort cohort_1_load_320)
 cohort   : cohort_1_load_320
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~320 events/s
 Ctrl-C to stop.
 
@@ -123,7 +129,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 16:30:38     rate_asked=320.0, rate_achieved=320.0, events=38421, files_written=484, files_loaded=484, latency_median_s=18.2, latency_p95_s=25.5, latency_max_s=29.6, backlog_clear_s=15.1, batches=11, max_rows_per_batch=5302, spark_cpu=65.34%, spark_mem=1.325GiB, verdict=fresh
 16:30:53 --- step 400 events/s for 2 min (cohort cohort_1_load_400)
 cohort   : cohort_1_load_400
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~400 events/s
 Ctrl-C to stop.
 
@@ -149,7 +155,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 07:20:33 load test started 2026-12-16 07:20 UTC: rates [400.0, 500.0], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
 07:20:33 --- step 400 events/s for 2 min (cohort cohort_1_load_400_r3)
 cohort   : cohort_1_load_400_r3
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~400 events/s
 Ctrl-C to stop.
 
@@ -175,7 +181,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 07:36:17 load test started 2026-12-16 07:36 UTC: rates [400.0, 500.0], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
 07:36:17 --- step 400 events/s for 2 min (cohort cohort_1_load_400_r4)
 cohort   : cohort_1_load_400_r4
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~400 events/s
 Ctrl-C to stop.
 
@@ -201,7 +207,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 07:57:05 load test started 2026-12-16 07:57 UTC: rates [320.0, 400.0, 500.0], 2 min each. Spark container: 2 CPUs / 4 GB (compose defaults).
 07:57:05 --- step 320 events/s for 2 min (cohort cohort_1_load_320_r5)
 cohort   : cohort_1_load_320_r5
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~320 events/s
 Ctrl-C to stop.
 
@@ -226,7 +232,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 08:03:34 --- warm-up: 26 events/s for 0.5 min (not recorded)
 08:03:34 --- step 26 events/s for 0.5 min (cohort cohort_1_load_26_warmupr6)
 cohort   : cohort_1_load_26_warmupr6
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 0.5 min, paced to ~26 events/s
 Ctrl-C to stop.
 
@@ -238,7 +244,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 08:04:11     rate_asked=26, rate_achieved=26.0, events=791, files_written=10, files_loaded=10, latency_median_s=16.7, latency_p95_s=26.3, latency_max_s=28.0, backlog_clear_s=3.7, batches=2, max_rows_per_batch=430, spark_cpu=11.03%, spark_mem=529.7MiB, verdict=fresh
 08:04:11 --- step 250 events/s for 2 min (cohort cohort_1_load_250_r6)
 cohort   : cohort_1_load_250_r6
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~250 events/s
 Ctrl-C to stop.
 
@@ -257,7 +263,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 08:06:24     rate_asked=250.0, rate_achieved=250.0, events=30021, files_written=364, files_loaded=364, latency_median_s=8.3, latency_p95_s=11.3, latency_max_s=12.6, backlog_clear_s=8.2, batches=22, max_rows_per_batch=1584, spark_cpu=14.82%, spark_mem=1.077GiB, verdict=fresh
 08:06:39 --- step 320 events/s for 2 min (cohort cohort_1_load_320_r6)
 cohort   : cohort_1_load_320_r6
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~320 events/s
 Ctrl-C to stop.
 
@@ -278,7 +284,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 08:08:53     rate_asked=320.0, rate_achieved=320.0, events=38450, files_written=480, files_loaded=480, latency_median_s=8.7, latency_p95_s=12.0, latency_max_s=14.1, backlog_clear_s=9.3, batches=22, max_rows_per_batch=2181, spark_cpu=96.72%, spark_mem=1.107GiB, verdict=fresh
 08:09:08 --- step 400 events/s for 2 min (cohort cohort_1_load_400_r6)
 cohort   : cohort_1_load_400_r6
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~400 events/s
 Ctrl-C to stop.
 
@@ -304,7 +310,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 08:12:56 --- warm-up: 26 events/s for 0.5 min (not recorded)
 08:12:56 --- step 26 events/s for 0.5 min (cohort cohort_1_load_26_warmupr7)
 cohort   : cohort_1_load_26_warmupr7
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 0.5 min, paced to ~26 events/s
 Ctrl-C to stop.
 
@@ -316,7 +322,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 08:13:33     rate_asked=26, rate_achieved=26.0, events=786, files_written=9, files_loaded=9, latency_median_s=6.3, latency_p95_s=9.0, latency_max_s=9.6, backlog_clear_s=2.7, batches=6, max_rows_per_batch=215, spark_cpu=45.09%, spark_mem=1.157GiB, verdict=fresh
 08:13:33 --- step 500 events/s for 2 min (cohort cohort_1_load_500_r7)
 cohort   : cohort_1_load_500_r7
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~500 events/s
 Ctrl-C to stop.
 
@@ -343,7 +349,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 08:15:53     rate_asked=500.0, rate_achieved=500.0, events=60054, files_written=752, files_loaded=752, latency_median_s=12.1, latency_p95_s=18.4, latency_max_s=20.0, backlog_clear_s=15.2, batches=17, max_rows_per_batch=5360, spark_cpu=106.07%, spark_mem=1.174GiB, verdict=fresh
 08:16:08 --- step 650 events/s for 2 min (cohort cohort_1_load_650_r7)
 cohort   : cohort_1_load_650_r7
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~650 events/s
 Ctrl-C to stop.
 
@@ -374,7 +380,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 08:18:29     rate_asked=650.0, rate_achieved=650.0, events=78024, files_written=968, files_loaded=968, latency_median_s=12.5, latency_p95_s=18.8, latency_max_s=21.2, backlog_clear_s=15.7, batches=16, max_rows_per_batch=6528, spark_cpu=7.15%, spark_mem=1.186GiB, verdict=fresh
 08:18:44 --- step 800 events/s for 2 min (cohort cohort_1_load_800_r7)
 cohort   : cohort_1_load_800_r7
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~800 events/s
 Ctrl-C to stop.
 
@@ -410,7 +416,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 08:21:06     rate_asked=800.0, rate_achieved=800.0, events=96078, files_written=1202, files_loaded=1202, latency_median_s=18.8, latency_p95_s=27.1, latency_max_s=31.0, backlog_clear_s=14.6, batches=11, max_rows_per_batch=12554, spark_cpu=12.97%, spark_mem=1.193GiB, verdict=fresh
 08:21:21 --- step 1000 events/s for 2 min (cohort cohort_1_load_1000_r7)
 cohort   : cohort_1_load_1000_r7
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~1000 events/s
 Ctrl-C to stop.
 
@@ -451,7 +457,7 @@ Row counts are per file as written. What reaches your tables is your problem to 
 08:23:55     rate_asked=1000.0, rate_achieved=1000.0, events=120041, files_written=1493, files_loaded=1493, latency_median_s=19.3, latency_p95_s=28.8, latency_max_s=32.3, backlog_clear_s=23.1, batches=11, max_rows_per_batch=15615, spark_cpu=6.93%, spark_mem=1.193GiB, verdict=fresh
 08:24:10 --- step 1500 events/s for 2 min (cohort cohort_1_load_1500_r7)
 cohort   : cohort_1_load_1500_r7
-landing  : C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-streaming\landing
+landing  : .\landing
 duration : 2 min, paced to ~1500 events/s
 Ctrl-C to stop.
 

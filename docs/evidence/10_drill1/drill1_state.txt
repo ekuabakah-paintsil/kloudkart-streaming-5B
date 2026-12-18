@@ -1,4 +1,4 @@
-﻿crash requested 10:50:05
+crash requested 10:50:05
 waiting for a batch to start writing (needs files landing) ...
 10:50:08 killed job process(es) [60] with SIGKILL
 started:  118

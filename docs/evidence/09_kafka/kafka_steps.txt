@@ -1,4 +1,4 @@
-﻿replay started (UTC): 2026-12-16 10:19:07
+replay started (UTC): 2026-12-16 10:19:07
 replay: re-sent files all came back as duplicates
 10:19:46 batch 44: 1004 rows -> 0 loaded, 0 quarantined, 1004 duplicate (1.3 s)
 10:19:51 batch 45: 974 rows -> 0 loaded, 0 quarantined, 974 duplicate (1.7 s)

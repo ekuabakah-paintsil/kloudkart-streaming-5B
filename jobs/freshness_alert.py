@@ -70,6 +70,11 @@ FIRST_RESPONSE = """First response (docs/runbook.md, section 5):
 Nothing is lost while this is open: files wait in the landing folder."""
 
 
+def finite(lag):
+    """A lag that can be recorded: an unknown lag (database unreachable) counts as 0."""
+    return 0.0 if lag == float("inf") else lag
+
+
 def log(msg):
     print(f"{datetime.now(timezone.utc):%H:%M:%S} {msg}", flush=True)
 
@@ -166,7 +171,10 @@ def main():
                 log(f"STALE again within {QUIET_AFTER_CLEAR/60:.0f} min: "
                     f"incident {incident['id']} reopened, no new email ({lag_text}, {cause})")
             elif incident is None:
-                incident = {"id": None, "opened": now, "worst": lag, "last_email": now, "emails": 0}
+                # worst holds measured lags only: "database unreachable" has no number,
+                # and an infinite value can't be stored in worst_lag_s.
+                incident = {"id": None, "opened": now, "worst": finite(lag), "last_email": now,
+                            "emails": 0}
                 incident["emails"] += send_email(
                     f"[Kloud Kart] Numbers are STALE: {lag_text} behind (limit {THRESHOLD:.0f} s)",
                     f"Shopper data is {lag_text} behind; the limit is {THRESHOLD:.0f} s.\n"
@@ -179,7 +187,7 @@ def main():
                     f"{(now - incident['opened'])/60:.0f} min",
                     f"Cause seen: {cause}.\n\n{FIRST_RESPONSE}")
                 incident["last_email"] = now
-            incident["worst"] = max(incident["worst"], lag if lag != float("inf") else 0)
+            incident["worst"] = max(incident["worst"], finite(lag))
             save(incident)
         else:
             healthy_streak += 1

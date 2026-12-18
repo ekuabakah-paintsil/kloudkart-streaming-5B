@@ -78,6 +78,12 @@ of whether the laptop itself was holding the pipeline back:
 
 \* Step began right after the job started; includes its warm-up (first batch ~10 s).
 
+**400/s on this setting is at the edge, and run-to-run sensitive.** With new
+ids it broke twice (95% at 30.4 s, then 36.6 s). With repeated ids (run 2,
+excluded below) it passed at 27.0 s. So setup A's breaking point is a band,
+about 320–400/s, not one exact rate; the decision only relies on the bottom of
+that band being twice the expected peak.
+
 **Excluded readings, and why:**
 - **Run 2, 400/s:** re-sent run 1's ids (same cohort name). Duplicates are
   cheaper to process, so it flattered the result (D-35).

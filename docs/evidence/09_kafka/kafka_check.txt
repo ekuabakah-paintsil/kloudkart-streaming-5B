@@ -1,4 +1,4 @@
-﻿== K1. the topic stream, before and after the replay started (replay row: 0 loaded expected)
+== K1. the topic stream, before and after the replay started (replay row: 0 loaded expected)
    phase   | batches | rows_total | loaded | quarantined | duplicate 
 -----------+---------+------------+--------+-------------+-----------
  live feed |      37 |       5008 |   4849 |         130 |        29

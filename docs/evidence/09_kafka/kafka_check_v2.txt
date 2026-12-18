@@ -1,4 +1,4 @@
-﻿== A. scoreboard_v2 = a fresh count of raw_events per 5-min window, category, city (0 rows = exact)
+== A. scoreboard_v2 = a fresh count of raw_events per 5-min window, category, city (0 rows = exact)
  window_start | category | city | views | raw_views | cart_adds | raw_cart_adds | purchases | raw_purchases 
 --------------+----------+------+-------+-----------+-----------+---------------+-----------+---------------
 (0 rows)

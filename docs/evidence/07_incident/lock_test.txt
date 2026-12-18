@@ -1,4 +1,4 @@
-﻿WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: Using incubator modules: jdk.incubator.vector
 another job is already running stream events_v1: not starting a second copy. Stop the other one first (runbook section 9).
  free_to_reset 
 ---------------

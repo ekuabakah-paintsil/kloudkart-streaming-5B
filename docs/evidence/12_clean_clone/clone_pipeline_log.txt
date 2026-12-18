@@ -1,4 +1,4 @@
-﻿WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: Using incubator modules: jdk.incubator.vector
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
 26/12/18 14:23:34 INFO SparkContext: Running Spark version 4.1.3
 26/12/18 14:23:34 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64

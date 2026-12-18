@@ -1,4 +1,4 @@
-﻿1 change requested: scoreboard in 5-min windows by category and city   09:41:11
+1 change requested: scoreboard in 5-min windows by category and city   09:41:11
 pipeline-1  | 09:41:01 batch 67: 123 rows -> 114 loaded, 5 quarantined, 4 duplicate (0.6 s)
 pipeline-1  | 09:41:07 batch 68: 84 rows -> 82 loaded, 2 quarantined, 0 duplicate (1.4 s)
 2 job stopped   09:41:33

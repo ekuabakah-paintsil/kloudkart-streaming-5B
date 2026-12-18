@@ -163,10 +163,13 @@ in automatic mode, :4040 when run by hand.
 
 ### Step 3: tests, load test, drills and stretch
 
+These were run in the working folder, not repeated in the clean clone (see
+"Not covered" in [`docs/clean_clone_test.md`](docs/clean_clone_test.md)).
+
 | What | How | Evidence |
 |---|---|---|
 | Resilience tests | `docs/resilience_tests.md`, one row per test | `docs/evidence/02_run1` … `11_new_checkpoint` |
-| Load test | `python tools\load_test.py --rates 26 50 80 160 250 320 400 --tag <name>` with the job running | `docs/evidence/05_load_test` |
+| Load test | `python tools\load_test.py --rates 26 50 80 160 250 320 400 --tag <name>` with the job running. It appends to `load_test_results.csv`; the committed runs were then saved one file per run (`load_test_run1_results.csv` … `run7`) | `docs/evidence/05_load_test` |
 | Freshness alert demo | `docs/freshness_alert.md` | `docs/evidence/03_alert` |
 | Drill 1 (kill mid-batch) | runbook section 6 | `docs/evidence/10_drill1` |
 | Drill 2 (scoreboard change) | runbook section 7.2 | `docs/evidence/08_drill2` |

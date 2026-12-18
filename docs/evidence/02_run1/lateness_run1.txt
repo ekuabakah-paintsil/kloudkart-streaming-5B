@@ -1,4 +1,4 @@
-﻿   lateness   | events | purchases | max_hours 
+   lateness   | events | purchases | max_hours 
 --------------+--------+-----------+-----------
  1 up to 30 s |   7267 |       213 |       0.0
  2 30 s-2 min |     85 |         4 |       0.0

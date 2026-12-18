@@ -1,4 +1,4 @@
-﻿watcher-1  | 08:57:05 watching /opt/kloudkart/landing for stream events_v1: threshold 30 s, check every 10 s, email to oncall@kloudkart.local
+watcher-1  | 08:57:05 watching /opt/kloudkart/landing for stream events_v1: threshold 30 s, check every 10 s, email to oncall@kloudkart.local
 watcher-1  | 08:57:05 check: lag 0 s, 0 files waiting to load, fresh
 watcher-1  | 08:58:05 check: lag 8 s, 1 files waiting to load, fresh
 watcher-1  | 08:59:06 check: lag 6 s, 0 files waiting to load, fresh

@@ -1,4 +1,4 @@
-﻿DROP VIEW
+DROP VIEW
 CREATE VIEW
       window_start      |  category  |    city    | views | cart_adds | purchases | purchases_per_cart_add |          updated_at           
 ------------------------+------------+------------+-------+-----------+-----------+------------------------+-------------------------------
