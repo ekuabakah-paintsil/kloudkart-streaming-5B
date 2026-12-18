@@ -31,6 +31,11 @@ LANDING = os.environ["LANDING_DIR"]
 STREAM = os.environ.get("STREAM_NAME", "events_v1")
 
 
+def file_number(name):
+    """The feed's file number: events_000123_... -> 000123 (repair copies keep it)."""
+    return name.split("_")[1]
+
+
 def main(repair):
     # Size of every file as Spark read it.
     with psycopg.connect() as db:                  # connection details from PG* variables
@@ -40,7 +45,7 @@ def main(repair):
 
     # File numbers that already have a loaded repair copy (events_<n>_repair_...),
     # so a file repaired earlier isn't reported again.
-    repaired = {n.split("_")[1] for n in read_sizes if "_repair_" in n}
+    repaired = {file_number(n) for n in read_sizes if "_repair_" in n}
 
     # Compare with the size of each file now.
     grew, shrank, done = [], [], []
@@ -49,7 +54,7 @@ def main(repair):
         if not os.path.exists(path):
             continue                               # archived or removed: nothing to compare
         size_now = os.path.getsize(path)
-        if size_now > size_read and name.split("_")[1] in repaired:
+        if size_now > size_read and file_number(name) in repaired:
             done.append(name)                      # partial read, already re-delivered
         elif size_now > size_read:
             grew.append((name, size_read, size_now))
@@ -69,7 +74,7 @@ def main(repair):
 
     if repair:
         for name, _, _ in grew:
-            seq = name.split("_")[1]               # keeps the original file number visible
+            seq = file_number(name)                # keeps the original file number visible
             new = f"events_{seq}_repair_{time.strftime('%Y%m%dT%H%M%S')}.csv"
             # Write under a hidden name first (Spark ignores names starting with "."),
             # then rename in one step, so the copy can never itself be read half-written.
