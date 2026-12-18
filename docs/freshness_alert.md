@@ -3,7 +3,7 @@
 **Author:** Ekua Micah Abakah-Paintsil
 **Lab:** DE05 Module 5B, deliverable 5
 **Code:** `jobs/freshness_alert.py`, `sql/04_freshness_incidents.sql`
-**Decisions:** D-28 to D-31 in `decisions-and-assumptions.md`; operating guide in `runbook.md`, sections 5 and 12
+**Decisions:** D-28 to D-31 in `decisions/DECISIONS-AND-ASSUMPTIONS.md`; operating guide in `runbook.md`, sections 5 and 12
 **Evidence:** `docs/evidence/03_alert/alert_demo_log.txt` (the watcher's log), `mailpit_messages.json`
 (Mailpit's own record of the emails received), `freshness_incidents.csv` (the incident record),
 `check_db_alert_demo.txt` (the reconciliation after the outage)

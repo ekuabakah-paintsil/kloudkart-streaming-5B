@@ -35,7 +35,7 @@ Settings (environment variables):
     ALERT_TO            default oncall@kloudkart.local
     SMTP_HOST, SMTP_PORT default mailpit, 1025
 
-Decisions and their reasons: docs/decisions-and-assumptions.md, D-28 to D-31.
+Decisions and their reasons: decisions/DECISIONS-AND-ASSUMPTIONS.md, D-28 to D-31.
 """
 import os
 import smtplib

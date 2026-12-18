@@ -4,7 +4,7 @@
 
 Every judgement call made while building the pipeline, in the order it was made:
 what was decided, why, what else was considered, and what it costs if wrong.
-The larger decisions get a full ADR in `decisions/`; this log points to them.
+The larger decisions get a full ADR in this folder (`ADR-001` to `ADR-005`); this log points to them.
 
 ## Setup and environment
 
