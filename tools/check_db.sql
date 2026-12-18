@@ -48,13 +48,15 @@ SELECT reason, count(*) FROM quarantine GROUP BY 1 ORDER BY 2 DESC;
 -- median and percentile_cont(0.95) the time 95% of files beat.
 -- Each file counts once, at the FIRST time it became queryable: a later
 -- re-read by another stream (e.g. a new checkpoint, runbook 8.1) is not latency.
-SELECT count(*) AS files,
-       round(min(extract(epoch FROM queryable_at - landed_at)), 1)                                       AS min_s,
-       round((percentile_cont(0.5)  WITHIN GROUP (ORDER BY extract(epoch FROM queryable_at - landed_at)))::numeric, 1) AS median_s,
-       round((percentile_cont(0.95) WITHIN GROUP (ORDER BY extract(epoch FROM queryable_at - landed_at)))::numeric, 1) AS p95_s,
-       round(max(extract(epoch FROM queryable_at - landed_at)), 1)                                       AS max_s
-FROM (SELECT DISTINCT ON (source_file) source_file, landed_at, queryable_at
-      FROM ingest_files ORDER BY source_file, queryable_at) first_load;
+SELECT count(*)                                                            AS files,
+       round(min(lag_s), 1)                                                AS min_s,
+       round((percentile_cont(0.5)  WITHIN GROUP (ORDER BY lag_s))::numeric, 1) AS median_s,
+       round((percentile_cont(0.95) WITHIN GROUP (ORDER BY lag_s))::numeric, 1) AS p95_s,
+       round(max(lag_s), 1)                                                AS max_s
+FROM (SELECT DISTINCT ON (source_file)                                     -- first load of each file
+             extract(epoch FROM queryable_at - landed_at) AS lag_s
+      FROM ingest_files
+      ORDER BY source_file, queryable_at) first_load;
 
 \echo '== 6. Finance figure: purchases per day'
 SELECT * FROM daily_purchases;
