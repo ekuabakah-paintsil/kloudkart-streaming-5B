@@ -57,11 +57,13 @@ ALERT_TO = os.environ.get("ALERT_TO", "oncall@kloudkart.local")
 SMTP_HOST = os.environ.get("SMTP_HOST", "mailpit")
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "1025"))
 
-# What the on-call person does first; repeated in every alert email.
+# Start of time: the first check fetches every load newer than this (the whole history).
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 
+# What the on-call person does first; repeated in every alert email.
 FIRST_RESPONSE = """First response (docs/runbook.md, section 5):
-1. Is the streaming job running? Look at its terminal. If it has stopped, restart it (runbook section 6).
+1. Is the streaming job running? Its terminal, or docker compose logs --tail 5 pipeline in
+   automatic-restart mode. If it has stopped, restart it (runbook section 6).
 2. Is the database up? docker compose ps - db must be "healthy".
 3. If the job is running and printing, wait one minute and re-check (runbook 4.2).
 4. Still behind: leave the job running, note the batch times, tell the owner. Delete nothing.
