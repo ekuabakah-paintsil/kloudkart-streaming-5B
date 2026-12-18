@@ -360,8 +360,8 @@ docker compose restart spark          # stops anything started with "docker comp
 docker compose exec db psql -U kloudkart -d kloudkart -c "SELECT pg_try_advisory_lock(hashtext('kloudkart-stream:events_v1')) AS free_to_reset;"
 # 1. Now it is safe to wipe
 Remove-Item .\landing\* -Force
-Remove-Item -Recurse -Force .\checkpoints\events_v1
-docker compose exec db psql -U kloudkart -d kloudkart -c "TRUNCATE stage_events, raw_events, quarantine, scoreboard, ingest_files, batch_log;"
+Remove-Item -Recurse -Force .\checkpoints\*     # every stream's checkpoint (events_v1, and any events_v2 or kafka_v1)
+docker compose exec db psql -U kloudkart -d kloudkart -c "TRUNCATE stage_events, raw_events, quarantine, scoreboard, scoreboard_v2, ingest_files, batch_log, freshness_incidents;"
 ```
 `free_to_reset = f` means a job is still running somewhere: find it
 (`docker ps`, http://localhost:4040 and :4041) and stop it before step 1.
