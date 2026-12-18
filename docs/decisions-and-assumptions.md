@@ -482,3 +482,24 @@ The larger decisions get a full ADR in `decisions/`; this log points to them.
 - **Cost:** a planned stop of about 50 s, so the files caught in it took up to
   57.8 s (the only files over 30 s). Both scoreboards are kept up to date
   until the old one is retired.
+
+## Consistency with Lab 5A (the two-year history)
+
+### D-43 The live feed keeps `add_to_cart`; 5A's history uses `cart_add`
+- **Finding (checked 18 Dec against the 5A repo):** 5A maps both storefront
+  vocabularies to `view, cart_add, search, wishlist, purchase`
+  (5A `data_findings.md` F-01, `data_contract.md`). This live pipeline maps
+  every spelling to `view, add_to_cart, purchase` (D-11, F-03).
+- **Decision:** Keep `add_to_cart` here. It is the word the current platform
+  writes (5A found the new platform switched to `view` and `add_to_cart` in
+  July 2025), and every table, check and piece of evidence in 5B uses it.
+  Renaming now would change stored values that the recorded runs prove.
+- **Cost if wrong:** An analyst comparing live and historical cart adds must
+  map one word to the other (`add_to_cart` = `cart_add`), or the live figures
+  look like zero cart adds in a historical query. One `CASE` in a joining
+  view removes the difference; agree a single word with the analyst before
+  anyone builds a report across both.
+- **Also checked, and consistent:** the client and her four categories; Lagos
+  as the Nigeria pilot (5A "Looked wrong, is not wrong"); prices that arrive
+  in pesewas (5A's platform events are priced in pesewas; here they are the
+  rows labelled `GHp`, F-01); the author name; one-page memo with no tool names.

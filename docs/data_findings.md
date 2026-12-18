@@ -159,7 +159,9 @@ adds, which would recreate last month's phone-accessories blind spot.
 - **Residual risk:** A new spelling is quarantined (`F-03 unknown
   event_type`), not guessed, so it shows up in the daily check rather than
   being silently missed. If `checkout` ever means "started checkout", 199
-  purchases in this sample (15%) would be overstated.
+  purchases in this sample (15%) would be overstated. Lab 5A's history calls
+  a cart add `cart_add`, not `add_to_cart`; a report across both must map
+  one to the other (D-43).
 
 ### F-04: Late and very late events — Severity: High
 
