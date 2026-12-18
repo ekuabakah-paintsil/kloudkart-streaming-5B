@@ -55,6 +55,8 @@ LATE_LIMIT_HOURS = int(os.environ.get("LATE_LIMIT_HOURS", "48"))
 LOCK_DB = None      # the connection holding this stream's lock; set in main()
 SOURCE = os.environ.get("SOURCE", "folder")
 KAFKA_TOPIC = os.environ.get("KAFKA_TOPIC", "shopper-events")
+if SOURCE not in ("folder", "kafka"):       # a typo must not silently fall back to the folder
+    sys.exit(f"SOURCE must be folder or kafka, not {SOURCE!r}")
 
 # JDBC needs the password passed in; it comes from the environment, never from code.
 JDBC_URL = (f"jdbc:postgresql://{os.environ['PGHOST']}:{os.environ['PGPORT']}/"
@@ -133,11 +135,14 @@ def clean(lines):
     # (A timestamp cast to long is seconds since 1970, so the difference is in seconds.)
     late_seconds = F.col("landed_at").cast("long") - F.col("event_time").cast("long")
 
-    # The first failing check gives the reason, in the same order as data_findings.md.
+    # The first failing check gives the reason. Order: broken structure first, then
+    # each field, then lateness, so a row with several problems gets the most basic one.
     reason = (F.when(F.col("n_fields") < 12, "F-09 truncated row")
+              # defensive: never seen in the feed, so it has no finding number
               .when(F.col("r_event_id").isNull(), "missing event_id")
               .when(F.col("event_time").isNull(), "F-11 event_time blank or unreadable")
               .when(F.col("unit_price").isNull(), "F-08 unit_price blank or not a number")
+              # an unreadable quantity counts as 0 here (none in the feed)
               .when(F.coalesce(F.col("quantity"), F.lit(0)) <= 0, "F-07 quantity zero or negative")
               .when(~F.coalesce(F.col("product_id").between(9001, 9026), F.lit(False)),
                     "F-10 product_id blank or not in catalogue")
@@ -191,7 +196,8 @@ def write_batch(batch, batch_id):
     batch = batch.withColumn("batch_id", F.lit(batch_id))
     if SOURCE == "kafka":
         # one ingest_files row per file piece: "events_000012_....csv#b7"
-        batch = batch.withColumn("source_file", F.concat_ws("#b", "source_file", F.lit(str(batch_id))))
+        batch = batch.withColumn("source_file",
+                                 F.concat_ws("#b", "source_file", F.lit(str(batch_id))))
     staged = clean(batch)
 
     with psycopg.connect(autocommit=True) as db:    # connection details from PG* variables
