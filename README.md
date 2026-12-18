@@ -39,6 +39,7 @@ docs/client_memo.md            Deliverable 7: one page for Nana, no tool names
 docs/improvement.md            Deliverable 8: the pipeline restarts itself
 decisions/ADR-005-…            Stretch: the same job reading a queue, with a dated recommendation
 docs/resilience_tests.md       13 tests of a hiccuping feed, each with its evidence
+docs/clean_clone_test.md       a fresh clone built and run from the README: same counts as run 1
 docs/evidence/                 output of every run, one folder per test (see its README)
 
 jobs/
@@ -118,7 +119,10 @@ stored as `add_to_cart`; Lab 5A's history calls them `cart_add` (D-43).
 ## Run order
 
 Run every command from the project folder in **PowerShell**. Times are from
-my laptop (i7-10510U, 32 GB) on the pinned containers.
+my laptop (i7-10510U, 31.7 GB RAM; Spark limited to 2 CPUs / 4 GB). Across the
+recorded normal runs the median landed-to-queryable time ranged from 3.9 s to
+4.8 s, and the build takes about 20 s once the base image is downloaded
+(`docs/latency_report.md`, `docs/clean_clone_test.md`).
 
 ### Step 0: set up (once)
 
@@ -128,6 +132,12 @@ docker compose up -d --build
 docker compose ps                # wait until db is "healthy"
 Get-ChildItem sql\*.sql | Sort-Object Name | ForEach-Object { Get-Content $_ -Raw | docker compose exec -T db psql -U kloudkart -d kloudkart -v ON_ERROR_STOP=1 }
 ```
+
+The stack needs host ports 5432, 4040, 4041, 8025, 1025 and 19092, and the
+database container is always named `kloudkart_analytics`, so only one copy
+of this stack can run at a time. Stop any other stack using those ports first
+(for example Lab 5A, whose Spark uses 4040–4041: `docker compose stop` in its
+folder, and `docker compose start` to bring it back).
 
 ### Step 1: diagnosis
 

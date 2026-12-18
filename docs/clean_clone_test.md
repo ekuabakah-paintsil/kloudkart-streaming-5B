@@ -75,6 +75,20 @@ cohort name seeds the whole feed (D-03).
    `spark/Dockerfile` and `jobs/stream_events.py` checked out `w/lf`,
    `tools/organize_evidence.ps1` `w/crlf`.
 
+4. **Found afterwards, in the code review of this test: the setup loop printed
+   an error for `05_scoreboard_v2.sql`.** Run on its own (as the README's loop
+   runs each file), its `LOCK TABLE` statement had no transaction to live in,
+   so psql stopped there with an error. On an empty database that changes
+   nothing (the table was already created, and there is no history to
+   rebuild), which is why every count above still matched, but the error was
+   missed during the test. The rebuild is now one `DO` block, which is always
+   its own transaction. A second defect of the same kind was found with it:
+   running the setup loop a **second** time failed at `02_scoreboard.sql`,
+   because `CREATE OR REPLACE VIEW` can't change the columns that 06 gave the
+   view; 02 now drops and recreates it. Both fixes were tested on PostgreSQL 16:
+   the loop now runs clean twice in a row, the Drill 2 command (`05` + `03`
+   under `psql -1`) still runs as one transaction, and 06's undo works.
+
 ## Not covered
 
 The load test, both drills, the alert demo and the Kafka stretch were not
