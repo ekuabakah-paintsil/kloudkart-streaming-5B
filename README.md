@@ -1,8 +1,9 @@
 # Lab 05B: Live Shopper Activity at Kloud Kart
 
 **Author:** Ekua Micah Abakah-Paintsil
-**Module:** DE05 Big Data and Processing Foundations, part B. Part A, two years of
-history on the same engine, is [kloudkart-history-5A](https://github.com/ekuabakah-paintsil/kloudkart-history-5A).
+
+**Module:** DE05 Big Data and Processing Foundations, part B. Part A, two years of history on the same engine, is [kloudkart-history-5A](https://github.com/ekuabakah-paintsil/kloudkart-history-5A).
+
 **Client:** Nana Adjei, Head of Operations, Kloud Kart.
 
 **The question:** can Nana see what shoppers are doing within 30 seconds, with
