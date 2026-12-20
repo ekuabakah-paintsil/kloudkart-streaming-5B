@@ -6,6 +6,10 @@
 section 7.2, a damaged checkpoint recovered with section 8.1. Sections 2 and 10
 were followed again, step by step, in the clean-clone test (18 Dec).
 
+**Timings quoted here** (warm-up, catch-up, alert delay) were measured on an
+Intel Core i7-10510U laptop (4 cores / 8 threads, 31.7 GB RAM) with the Spark
+container limited to 2 CPUs / 4 GB. A slower machine takes longer.
+
 All commands are for **Windows PowerShell**, run from the project folder
 (`kloudkart-streaming`). Open it in VS Code and use **Terminal → New Terminal**.
 

@@ -34,10 +34,12 @@ itself again. I stopped it on purpose and walked away. It was back in
 
 ## What I recommend
 
-- **Keep the system as it is, and don't make it bigger.** On one ordinary
-  laptop (2 processors, 4 GB of memory) it kept up with 1,000 events a
-  second. That is over six times a flash-sale peak of about 160 a second.
-  If traffic triples, it still keeps up. Review at about 500 a second.
+- **Is the system the right size? Yes, and Kloud Kart doesn't have "big
+  data".** Today's feed is about 26 events a second. On one ordinary laptop
+  (2 processors, 4 GB of memory) the system kept up with 1,000 a second,
+  over six times a flash-sale peak of about 160. If traffic triples, it
+  still keeps up. Keep it as it is, don't make it bigger, and review at
+  about 500 a second.
 - **Keep the computer awake.** With power saving on, it managed a third as
   much, and a sleeping computer sends no alerts.
 - **Don't switch to a message queue yet.** I tested it: a small change, still

@@ -122,7 +122,9 @@ that band being twice the expected peak.
 I keep the Spark Structured Streaming job that is built and proven, at its
 current size (2 CPUs, 4 GB), and run it with power saving off; **Spark is not
 justified by the load**, and I would not add to it until the sustained rate
-nears 500 events/s.
+nears 500 events/s. The plain answer to Nana's question: by volume, Kloud Kart
+does not have "big data" (26 events/s today, about 160/s at a tripled flash-sale
+peak).
 
 The reasons:
 1. **The load doesn't need Spark.** The job is mostly idle up to a few
@@ -164,6 +166,21 @@ reaches about 500 events per second.
     are already handled in the database (ADR-002).
   - **Lighter and simpler:** likely tens of MB instead of 1.2 GB (estimate),
     one language, no Spark knowledge needed on call.
+- **What it would need, at today's volume and at tripling.** The work per
+  poll is measured: the load test's run 1 steps wrote 37, 122 and 231 files
+  (3,141, 9,667 and 19,211 events) in 2 minutes at 26, 80 and 160 events/s,
+  i.e. per 5 seconds the figures below. The last two rows are estimates, not
+  measurements.
+
+  | | Today (26/s) | Tripled (80/s) | Tripled + flash sale (160/s) |
+  |---|---|---|---|
+  | Poll interval | every 5 s | every 5 s | every 5 s |
+  | Work per poll | ~2 files, ~130 rows | ~5 files, ~400 rows | ~10 files, ~800 rows |
+  | Processes, CPU | one process, well under one core (estimate) | same | same |
+  | Memory | tens of MB (estimate) | same | same |
+
+  So at both today's volume and tripling, one small process on the same
+  laptop would very likely be enough, with no other change to the design.
 - **Why rejected (for now):** It isn't built or measured, and everything
   Spark provides would be hand-written: file tracking, retries,
   back-pressure, and a queue consumer (offsets, consumer groups, partition

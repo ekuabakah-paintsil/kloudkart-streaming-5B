@@ -113,5 +113,5 @@ like any other (ADR-002).
 | Events up to 30 h late in a real run | All stored and counted where they happened; 0 quarantined as too late | `02_run1/lateness_run1.txt` |
 | Files delivered out of order | 3,219 rows reconcile; scoreboard exact | `04_resilience/` |
 | A late copy of an event already stored | Caught by its id, like any copy | ADR-002 |
-| Tripled volume | Lateness handling costs nothing extra per row; fresh to 1,000 events/s | ADR-004 |
+| Tripled volume | Lateness handling costs nothing extra per row; fresh to 1,000 events/s (Spark container limited to 2 CPUs / 4 GB, i7-10510U laptop) | ADR-004 |
 | A change to the scoreboard's shape | Late events counted in the new 5-minute windows too | `08_drill2/` |

@@ -6,6 +6,8 @@
 
 Related: ADR-001 (write path), ADR-003 (late data), `data_findings.md` F-02, F-06,
 F-17; decisions log D-14, D-15, D-17.
+Timings measured on an Intel Core i7-10510U laptop (31.7 GB RAM), Spark container
+limited to 2 CPUs / 4 GB.
 
 ## Context
 
