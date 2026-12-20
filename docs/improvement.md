@@ -59,7 +59,7 @@ one of 14 automatic restarts**. That showed the honest limit:
   crash, and the data stayed correct (`adds_up` true for the 26 files
   loaded; the other 54 waited). The fix is in the runbook (section 8.1).
 
-The full account is in `docs/postmortem.md`. Its main action is that a second
+The full account is in `docs/postmortem.md` (Part 2). Its main action is that a second
 copy of the job now refuses to start (D-41), so the cause can't happen again.
 
 ## What it is worth to Nana

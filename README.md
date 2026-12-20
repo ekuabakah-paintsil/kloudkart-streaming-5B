@@ -34,7 +34,7 @@ docs/latency_report.md         Deliverable 3: landed-to-queryable time, and whet
 decisions/ADR-004-…            Deliverable 4: the load test and "Is Spark justified at this volume?"
 docs/freshness_alert.md        Deliverable 5: the freshness alert, shown firing and clearing
 docs/runbook.md                Deliverable 6: start, stop, check, recover (both drills), when to delete a checkpoint
-docs/postmortem.md             Deliverable 6: the damaged-checkpoint incident and both drills, blameless
+docs/postmortem.md             Deliverable 6: Drill 1 in full (blameless), plus a real incident and Drill 2
 docs/client_memo.md            Deliverable 7: one page for Nana, no tool names
 docs/improvement.md            Deliverable 8: the pipeline restarts itself
 decisions/ADR-005-…            Stretch: the same job reading a queue, with a dated recommendation

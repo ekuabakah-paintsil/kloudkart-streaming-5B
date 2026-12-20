@@ -2,7 +2,9 @@
 
 **Author:** Ekua Micah Abakah-Paintsil
 **For:** whoever is on call. You don't need to have seen the code.
-**Last tested:** 15 Dec 2026 (run 1)
+**Last used:** 16 Dec 2026: Drill 1 recovered with section 6, Drill 2 shipped with
+section 7.2, a damaged checkpoint recovered with section 8.1. Sections 2 and 10
+were followed again, step by step, in the clean-clone test (18 Dec).
 
 All commands are for **Windows PowerShell**, run from the project folder
 (`kloudkart-streaming`). Open it in VS Code and use **Terminal → New Terminal**.
@@ -53,6 +55,10 @@ everything else.
 
 The first batch after a start takes about 10 s while Spark warms up. That's
 normal.
+
+**Then start the freshness alert too (section 12),** even when you run the job
+by hand like this. Without it, nobody is told if the job stops (post-mortem,
+Drill 1). In automatic-restart mode (section 13) it starts with the job.
 
 ## 3. Stop
 
